@@ -3,6 +3,14 @@
 // inserts through RLS with the caller's token (so the is_member check stays in
 // the database), then notifies the desk email via Resend with minimal content
 // (no customer message text leaves the database).
+// After the insert, for the owner account only, it also drives the Matt reply
+// lane: enqueue the new inbound via matt_reply_enqueue with the caller's own
+// JWT (owner-only in the database), then POST the job to the reply function
+// with the same JWT inside its claim window. Server-side on purpose: the reply
+// bundle answers no CORS preflight, and redeploying it would break the pinned
+// approved deployment row, so the browser cannot call it directly. The relay
+// is best-effort and never changes the response: the message is already saved,
+// and a lane that is off or any failure leaves the send exactly as before.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const cors = {
@@ -45,8 +53,26 @@ Deno.serve(async (req) => {
   const asUser = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, {
     global: { headers: { Authorization: `Bearer ${token}` } },
   });
-  const { error: insErr } = await asUser.from("messages").insert({ business_id: businessId, user_id: data.user.id, direction: "in", body });
+  const { data: ins, error: insErr } = await asUser.from("messages").insert({ business_id: businessId, user_id: data.user.id, direction: "in", body }).select("id").single();
   if (insErr) return reply({ error: "send failed" }, 500);
+  // Matt reply lane relay, owner account only (the enqueue is owner-only in the
+  // database, so for anyone else it would fail closed anyway; skip the roundtrip).
+  // Runs after the insert and outside the response: any failure is swallowed,
+  // the saved message and the send result never depend on it. The lane's own
+  // guards stop duplicates ('already enqueued', unique jobs.inbound_id), a lane
+  // that is off ('haiku disabled'), and anything not the latest inbound.
+  if (data.user.id === "80f2d1a2-7634-40e8-abf6-904e0aae73b4" && ins?.id) {
+    const relay = (async () => {
+      const { data: jobId, error: enqErr } = await asUser.rpc("matt_reply_enqueue", { p_inbound: ins.id });
+      if (enqErr || typeof jobId !== "string" || !jobId) return;
+      await fetch(`${url}/functions/v1/reply-actual-production-v1`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: Deno.env.get("SUPABASE_ANON_KEY")!, Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ job: jobId, run: crypto.randomUUID() }),
+      });
+    })().catch(() => {});
+    try { (globalThis as any).EdgeRuntime?.waitUntil?.(relay); } catch (_) { /* ignore */ }
+  }
   // Desk notify via Resend: identifiers only, never the customer's text.
   {
     const note = fetch("https://api.resend.com/emails", {
