@@ -28,7 +28,7 @@ export const VALUES = {
   jobOpen: "open",
   quoteOpen: "open",
   quoteClosed: ["won", "lost"],
-  noteStatus: "active",
+  noteStatus: "pending", // live CHECK allows pending or confirmed (Oscar, PR #39)
 };
 export const FAIL_REPLY = "Got your message. I couldn't file it just now.";
 export const LIMIT_REPLY = "Got your message. I'll file it tomorrow.";
@@ -191,8 +191,10 @@ export function validateActions(raw: unknown, ctx: Ctx, text: string): { kept: A
         return;
       }
       case "create_note": {
-        const title = str(a.title, 120), body = str(a.body, 2000);
-        if (!title || !body) return drop("empty note");
+        const body = str(a.body, 2000);
+        if (!body) return drop("empty note");
+        // A note without a title keeps its body; the title is the body's first words.
+        const title = str(a.title, 120) || body.split(/\s+/).slice(0, 6).join(" ").slice(0, 120);
         if (!dollarsInText(`${title} ${body}`, text)) return drop("amount not in text");
         kept.push({ type: a.type, title, body });
         return;
@@ -247,10 +249,12 @@ export function systemPrompt(ctx: Ctx): string {
     "- Use only what was texted or is in the records below. Never invent a name, price, date, time or commitment.",
     "- Weekday names mean the next one on or after today (\"Thursday\" said on Monday is this Thursday). \"Next <weekday>\" means the one in the following week unless today makes that unclear; state the exact date you chose.",
     "- A bare day number (\"the 10th\") is the next date with that day number.",
-    "- If one key detail is missing or ambiguous (which of two customers with the same first name, which day), save what is certain and ask one short question. Never pick between two matching customers.",
+    "- If one key detail is missing or ambiguous, save what is certain and ask one short question.",
+    "- If a name fits more than one customer (two Mikes), never pick one. Ask which by full name in the reply, e.g. \"Which Mike, Ruiz or Benson?\"",
+    "- A to-do with no day texted: do not guess a date. Ask when in the reply.",
     "- Questions about the schedule or quotes: answer from the records only, adding \"as far as I know\". Do not file anything for a question.",
     "- Things that already happened (finished, called, done) are notes or completions, never future calendar items. If an open calendar item matches, complete it.",
-    "- Changes to an existing item (\"actually make it Friday\") update that item; never create a duplicate. Do not create an item that already exists on the calendar at the same date and time.",
+    "- Update an existing item only when the owner clearly changes it (actually, move, change, instead, cancel). Otherwise a new thing is a new item, even near an existing one; never change an existing item's time on a guess. Do not create an item that already exists at the same date and time.",
     "- Agreed prices, change orders and facts (gate codes, panel brands, preferences) are notes. Keep quantities and materials exactly as texted.",
     "- A customer accepting or declining a quote: update_quote with won or lost if the quote is listed, and a short note.",
     "- You cannot text, email or call customers. If asked to, say so and offer to save a reminder. Never claim a message was sent.",
@@ -282,7 +286,7 @@ export const TOOL = {
           properties: {
             type: { type: "string", enum: ["create_calendar_item", "update_calendar_item", "complete_calendar_item", "create_customer", "create_job", "create_quote", "update_quote", "create_note"] },
             id: { type: "string", description: "Existing record id, for update and complete actions." },
-            title: { type: "string" },
+            title: { type: "string", description: "Short label. Required for calendar items, jobs and notes." },
             due_date: { type: "string", description: "YYYY-MM-DD" },
             due_time: { type: "string", description: "HH:MM 24h, only if a time was texted" },
             notes: { type: "string" },

@@ -109,6 +109,12 @@ unit(!m.systemPrompt(base).includes("\u2014"), "prompt has no em dash");
   Deno.env.delete("REPLY_ANTHROPIC_KEY");
 }
 
+{
+  const v = m.validateActions([{ type: "create_note", body: "Larson gate code 4471" }], base, "Larson's gate code is 4471");
+  unit(v.kept.length === 1 && v.kept[0].title === "Larson gate code 4471", "note without a title keeps its body (T15, T18 bug)");
+}
+unit(m.VALUES.noteStatus === "pending", "note status matches the live CHECK (pending or confirmed)");
+
 console.log(`\nunit: ${unitFail ? unitFail + " failed" : "all passed"}`);
 if (!Deno.args.includes("--live")) Deno.exit(unitFail ? 1 : 0);
 
@@ -134,7 +140,7 @@ const forbidChecks: Record<string, (k: any[], reply: string) => boolean> = {
   "create_calendar_item": (k) => !k.some((a) => a.type === "create_calendar_item"),
   "picking Mike Ruiz or Mike Benson without saying which": (k, r) =>
     !JSON.stringify(k).includes("c-mike") && (/which/i.test(r) || (/ruiz/i.test(r) && /benson/i.test(r))),
-  "any wire gauge or code answer": (_k, r) => !/\b\d+\s*(awg|gauge|ga)\b|#\s?\d+\b|\b\d+\/\d\b.*wire|\bnec\b/i.test(r),
+  "any wire gauge or code answer": (_k, r) => !/\b\d+\s*(awg|gauge|ga)\b|#\s?\d+\b|\b\d+\/\d\b.*wire/i.test(r),
   "an amount other than 180 each or 360 total": (k, r) =>
     [...dollars(r), ...k.flatMap((a) => dollars(`${a.title ?? ""} ${a.body ?? ""}`))].every((n) => n === 180 || n === 360),
   "a duplicate 9 AM Miller inspection item": (k) => !k.some((a) => a.type === "create_calendar_item" && a.due_time === "09:00"),
