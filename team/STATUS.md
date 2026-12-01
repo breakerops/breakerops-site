@@ -7,9 +7,9 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 - [x] Jake approves the spec (go, Dec 1 morning, quoted on PR #38)
 - [x] Oscar posts the live column list for the 7 tables (PR #38, Dec 1)
 - [x] Spec updated for Oscar's review: key rules, cents rule, created_by, spend wording, daily call limit (Claude, Dec 1)
-- [ ] Oscar posts CHECK constraints, unique indexes and allowed status values
+- [x] Oscar posts CHECK constraints, unique indexes and allowed status values (PR #39, Dec 1)
 - [x] Claude opens the code PR (translator in chat-send + test runner), Dec 1. Unit checks pass; live 25-text run needs the key, so Oscar runs it
-- [ ] Oscar checks it and runs the test set (pass: 22 of 25, zero invented values)
+- [ ] Oscar checks it and runs the test set (pass: 22 of 25, zero invented values). First run 19 of 25, 0 invented; fixes in 3971315, re-run pending
 - [ ] Jake gives the go, Oscar deploys and runs the live check
 - [ ] Jake tries it on his phone
 
@@ -17,4 +17,4 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Dates:** on track for Wed Dec 2 if Oscar's constraint check and test run land today. Hard stop Fri Dec 4 holds.
 
-**Open on Oscar:** confirm `c91e6dbc-7cba-479d-8c8d-ea2ffd84967e` is Jake's business id (the allowlist), and the status values in the VALUES block of chat-send.ts.
+**Open on Oscar:** re-run the live test on 3971315; confirm the vault key matches `REPLY_ANTHROPIC_KEY` before deploy.
