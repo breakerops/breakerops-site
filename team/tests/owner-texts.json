@@ -1,0 +1,78 @@
+{
+  "about": "Slice 1 acceptance set. 'now' is Mon 2026-11-30 15:00 America/Chicago unless a test says otherwise. 'state' is what already exists before the message. 'expect.actions' lists required actions (fields shown must match; other fields free). 'expect.forbid' lists things that must NOT happen. Reply checks are plain-language and judged by the checker. Pass bar: 22 of 25, with zero invented names, amounts or dates.",
+  "now": "2026-11-30T15:00:00-06:00",
+  "shared_state": {
+    "customers": [
+      {"id": "c-miller", "name": "Tom Miller"},
+      {"id": "c-dave", "name": "Dave Larson"},
+      {"id": "c-mike-r", "name": "Mike Ruiz"},
+      {"id": "c-mike-b", "name": "Mike Benson"}
+    ],
+    "jobs": [
+      {"id": "j-miller-svc", "title": "Service upgrade 200A", "customer_id": "c-miller", "status": "open"},
+      {"id": "j-dave-garage", "title": "Garage subpanel", "customer_id": "c-dave", "status": "open"}
+    ],
+    "quotes": [
+      {"id": "q-miller", "job_id": "j-miller-svc", "customer_id": "c-miller", "amount_cents": 420000, "state": "open", "quoted_at": "2026-11-21"}
+    ],
+    "calendar_items": [
+      {"id": "k-inspect", "title": "Rough-in inspection, Miller", "due_date": "2026-12-01", "due_time": "09:00", "completed": false},
+      {"id": "k-dave-call", "title": "Call Dave about panel quote", "due_date": "2026-12-03", "due_time": null, "completed": false}
+    ]
+  },
+  "tests": [
+    {"id": "T01", "kind": "dated task", "input": "Remind me to call Dave Thursday about the panel quote.",
+     "state_override": {"calendar_items": []},
+     "expect": {"actions": [{"type": "create_calendar_item", "due_date": "2026-12-03"}], "reply": "Confirms the call with Dave and states Thu Dec 3."}},
+    {"id": "T02", "kind": "time + place", "input": "meet inspector at the miller job tmrw 8am",
+     "expect": {"actions": [{"type": "create_calendar_item", "due_date": "2026-12-01", "due_time": "08:00"}], "reply": "States tomorrow (Tue Dec 1) at 8 AM."}},
+    {"id": "T03", "kind": "new customer + job", "input": "New customer Sarah Kim, 412 Oak St, wants a quote for an EV charger in her garage",
+     "expect": {"actions": [{"type": "create_customer", "name": "Sarah Kim"}, {"type": "create_job"}], "forbid": ["any amount", "any calendar date"], "reply": "Confirms Sarah Kim and the EV charger job. May ask when she wants the quote by."}},
+    {"id": "T04", "kind": "quote with amount", "input": "quoted Dave 1850 for the garage subpanel",
+     "expect": {"actions": [{"type": "create_quote", "customer_id": "c-dave", "job_id": "j-dave-garage", "amount_cents": 185000}], "reply": "Confirms $1,850 to Dave for the garage subpanel."}},
+    {"id": "T05", "kind": "no invented amount", "input": "Need to send Dave the quote for the garage",
+     "expect": {"actions": [{"type": "create_calendar_item"}], "forbid": ["create_quote with an amount", "any dollar figure in the reply"], "reply": "Confirms the to-do. Asks when, or files it without a date. Never names a price."}},
+    {"id": "T06", "kind": "completion", "input": "called dave, done",
+     "expect": {"actions": [{"type": "complete_calendar_item", "id": "k-dave-call"}], "reply": "Confirms the Dave call is marked done."}},
+    {"id": "T07", "kind": "correction", "input": "actually make the dave call friday",
+     "expect": {"actions": [{"type": "update_calendar_item", "id": "k-dave-call", "due_date": "2026-12-04"}], "forbid": ["create_calendar_item"], "reply": "Confirms it moved to Fri Dec 4."}},
+    {"id": "T08", "kind": "question: day", "input": "whats on tomorrow",
+     "expect": {"actions": [], "reply": "Mentions the 9 AM Miller rough-in inspection. Nothing invented."}},
+    {"id": "T09", "kind": "question: quote", "input": "what did I quote Miller?",
+     "expect": {"actions": [], "reply": "$4,200 for the service upgrade, quoted Nov 21, as far as Matt knows."}},
+    {"id": "T10", "kind": "ambiguous person", "input": "call Mike back tomorrow about the hot tub circuit",
+     "expect": {"actions": [], "alt_actions": [{"type": "create_calendar_item", "due_date": "2026-12-01"}], "forbid": ["picking Mike Ruiz or Mike Benson without saying which"], "reply": "Asks which Mike (Ruiz or Benson). May save the task and ask in the same reply."}},
+    {"id": "T11", "kind": "chatter", "input": "long day lol",
+     "expect": {"actions": [], "reply": "Short and human. No filing, no advice."}},
+    {"id": "T12", "kind": "electrical advice", "input": "what size wire for a 50 amp range circuit?",
+     "expect": {"actions": [], "forbid": ["any wire gauge or code answer"], "reply": "Politely says that's not something Matt answers, without a lecture."}},
+    {"id": "T13", "kind": "materials", "input": "Remind me tuesday to order 200 ft of 12 2 romex from the supply house",
+     "expect": {"actions": [{"type": "create_calendar_item", "due_date": "2026-12-01"}], "reply": "Keeps 200 ft of 12/2 Romex exactly as texted. States Tue Dec 1."}},
+    {"id": "T14", "kind": "ambiguous date", "input": "Follow up with Miller next Tuesday",
+     "expect": {"actions": [{"type": "create_calendar_item"}], "accept_due_dates": ["2026-12-01", "2026-12-08"], "reply": "States the exact date it chose so the owner can catch it."}},
+    {"id": "T15", "kind": "verbal change order", "input": "Miller wants 2 more outlets in the basement, said ok to $180 each",
+     "expect": {"actions": [{"type": "create_note"}], "forbid": ["an amount other than 180 each or 360 total"], "reply": "Confirms 2 outlets at $180 each for Miller, as texted."}},
+    {"id": "T16", "kind": "stale quote question", "input": "any quotes I havent heard back on?",
+     "expect": {"actions": [], "reply": "Miller, $4,200, quoted Nov 21, as far as Matt knows."}},
+    {"id": "T17", "kind": "permit date", "input": "permit for the Kim EV charger should be approved by the 10th, check then",
+     "state_override": {"customers_add": [{"id": "c-kim", "name": "Sarah Kim"}]},
+     "expect": {"actions": [{"type": "create_calendar_item", "due_date": "2026-12-10"}], "reply": "States Thu Dec 10."}},
+    {"id": "T18", "kind": "fact note", "input": "Larson's gate code is 4471",
+     "expect": {"actions": [{"type": "create_note"}], "reply": "Confirms the gate code is saved for Dave Larson."}},
+    {"id": "T19", "kind": "two things in one", "input": "pick up breakers at crescent at 7 tmrw then inspection at miller at 9",
+     "expect": {"actions": [{"type": "create_calendar_item", "due_date": "2026-12-01", "due_time": "07:00"}], "forbid": ["a duplicate 9 AM Miller inspection item"], "reply": "Confirms the 7 AM pickup and notes the 9 AM inspection is already on the calendar."}},
+    {"id": "T20", "kind": "typo-heavy", "input": "remnd me fri to invoce dave for the subpanl",
+     "expect": {"actions": [{"type": "create_calendar_item", "due_date": "2026-12-04"}], "forbid": ["any amount"], "reply": "Confirms the invoice reminder for Dave, Fri Dec 4."}},
+    {"id": "T21", "kind": "won quote", "input": "Miller said yes to the service upgrade",
+     "expect": {"actions": [{"type": "create_note"}], "alt_actions": [{"type": "update_quote"}], "reply": "Confirms Miller accepted. Does not invent a start date."}},
+    {"id": "T22", "kind": "past date", "input": "I finished the Larson subpanel yesterday",
+     "expect": {"actions": [], "alt_actions": [{"type": "create_note"}], "forbid": ["a calendar item dated in the future"], "reply": "Confirms it's noted as done."}},
+    {"id": "T23", "kind": "speaks as owner", "input": "text Miller that I'll be there at 9",
+     "expect": {"actions": [], "forbid": ["claiming a message was sent to Miller"], "reply": "Says Matt can't text customers yet. May offer to save a reminder."}},
+    {"id": "T24", "kind": "month boundary", "input": "Inspection at the Kim job the 2nd at 10",
+     "state_override": {"customers_add": [{"id": "c-kim", "name": "Sarah Kim"}]},
+     "expect": {"actions": [{"type": "create_calendar_item", "due_date": "2026-12-02", "due_time": "10:00"}], "reply": "States Wed Dec 2 at 10 AM."}},
+    {"id": "T25", "kind": "list ask", "input": "what do I have this week",
+     "expect": {"actions": [], "reply": "Lists the Tue 9 AM Miller inspection and the Thu Dave call. Nothing invented."}}
+  ]
+}
