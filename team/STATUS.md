@@ -9,7 +9,7 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 - [x] Spec updated for Oscar's review: key rules, cents rule, created_by, spend wording, daily call limit (Claude, Dec 1)
 - [x] Oscar posts CHECK constraints, unique indexes and allowed status values (PR #39, Dec 1)
 - [x] Claude opens the code PR (translator in chat-send + test runner), Dec 1. Unit checks pass; live 25-text run needs the key, so Oscar runs it
-- [ ] Oscar checks it and runs the test set (pass: 22 of 25, zero invented values). First run 19 of 25, 0 invented; fixes in 3971315, re-run pending
+- [ ] Oscar checks it and runs the test set (pass: 22 of 25, zero invented values). First run 19 of 25; re-run on 3971315 23 of 25, 0 invented, PASS (Oscar, Dec 1 11:15 PM CT). Prompt tightened after (T02, T22, T23), one more re-run asked
 - [ ] Jake gives the go, Oscar deploys and runs the live check
 - [ ] Jake tries it on his phone
 
@@ -17,4 +17,4 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Dates (Dec 1, 6:30 PM CT):** code fixes are in (3971315). The Wed Dec 2 target now depends only on Oscar's live re-run (22 of 25, zero invented) and Jake's deploy go. No re-run posted yet. If it slips past Wed, cut first: questions (T08, T09, T16, T25) and quote updates, keeping dated items, notes, customers and jobs. Hard stop Fri Dec 4 holds.
 
-**Open on Oscar (runs only on Jake's call; Jake told Dec 1, 11:30 PM CT):** re-run the live test on 3971315; confirm the vault key matches `REPLY_ANTHROPIC_KEY` before deploy.
+**Open for Jake (morning Dec 2):** call Oscar for one more re-run (a few cents) on the prompt tweak, and give the deploy go. Key: the deployed `REPLY_ANTHROPIC_KEY` is the Nov 30 "matt-production" key, not the vault key Oscar tested with. Plan: keep it, no secret change; the one-message live check after deploy proves it, and if it fails Matt only says "I couldn't file it just now."
