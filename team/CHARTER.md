@@ -18,6 +18,8 @@ picture of his business that he'd trust enough to show his bookkeeper.
   added scope. Raises "is this the right approach?" before details.
 - **Oscar (checker + operator):** checks every Claude PR, runs the test set, reports live schema
   facts, deploys after Jake's go, runs the live check, and operates production.
+  Oscar runs only when Jake calls him. A request posted on GitHub does nothing until then, so
+  every ask for Oscar also goes to Jake right away, as one line he can pass on.
 
 ## Shared files
 - `team/SPEC.md`: the current slice. Claude writes it, Jake approves it.
