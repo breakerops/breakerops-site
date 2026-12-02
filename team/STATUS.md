@@ -17,4 +17,6 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Dates (Dec 1, 6:30 PM CT):** code fixes are in (3971315). The Wed Dec 2 target now depends only on Oscar's live re-run (22 of 25, zero invented) and Jake's deploy go. No re-run posted yet. If it slips past Wed, cut first: questions (T08, T09, T16, T25) and quote updates, keeping dated items, notes, customers and jobs. Hard stop Fri Dec 4 holds.
 
+**Dates (Dec 2, 5:20 PM CT): Wed target missed.** Why: code and tests were ready Dec 1 11:16 PM CT (4048db9, sha256 `6f86bc48...907396` re-checked), but the last re-run and the deploy go both need Jake, and neither happened today. Nothing is broken and no new work is waiting on Claude. New target: re-run, deploy and phone try Thu Dec 3. If it is not live by Thu 5 PM CT, cut questions (T08, T09, T16, T25) and quote updates, and ship dated items, notes, customers and jobs. Hard stop Fri Dec 4 holds.
+
 **Open for Jake (morning Dec 2):** call Oscar for one more re-run (a few cents) on the prompt tweak, and give the deploy go. Key: the deployed `REPLY_ANTHROPIC_KEY` is the Nov 30 "matt-production" key, not the vault key Oscar tested with. Plan: keep it, no secret change; the one-message live check after deploy proves it, and if it fails Matt only says "I couldn't file it just now."
