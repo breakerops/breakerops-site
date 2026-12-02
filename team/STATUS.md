@@ -15,6 +15,6 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Off and frozen:** the reply_cost lane (OFF.sql run Nov 30, $0 spent). Cleanup PR after slice 1 works.
 
-**Dates:** on track for Wed Dec 2 if Oscar's constraint check and test run land today. Hard stop Fri Dec 4 holds.
+**Dates (Dec 1, 6:30 PM CT):** code fixes are in (3971315). The Wed Dec 2 target now depends only on Oscar's live re-run (22 of 25, zero invented) and Jake's deploy go. No re-run posted yet. If it slips past Wed, cut first: questions (T08, T09, T16, T25) and quote updates, keeping dated items, notes, customers and jobs. Hard stop Fri Dec 4 holds.
 
 **Open on Oscar:** re-run the live test on 3971315; confirm the vault key matches `REPLY_ANTHROPIC_KEY` before deploy.
