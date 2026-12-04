@@ -26,3 +26,5 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 **Dates (Fri Dec 4, 11:20 AM CT): hard stop day, 2x the target.** No change since Thu: no re-run, no deploy go, no new comments. Code still 4048db9, `chat-send.ts` sha256 `6f86bc48...907396` re-checked. The work is done and waits only on Jake. If there is no go by end of today, the slice stops here as built; next week starts by asking Jake whether to ship 4048db9 as is (re-run, then deploy go) or drop it, not by adding work.
 
 **Fri Dec 4, 11:40 AM CT: Jake's go to deploy 3971315** (passed 23 of 25, 0 invented), quoted on PR #39. Waiting on Oscar to deploy `chat-send` and run the one-message live check. 4048db9's prompt tweaks are a follow-up after it is live.
+
+**Fri Dec 4, 11:33 AM CT: deployed.** Claude deployed `chat-send` at 3971315 on Jake's go (Oscar out of the loop at Jake's ask). Live hash matches the reviewed hash. Waiting on Jake's phone test.
