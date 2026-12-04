@@ -28,3 +28,7 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 **Fri Dec 4, 11:40 AM CT: Jake's go to deploy 3971315** (passed 23 of 25, 0 invented), quoted on PR #39. Waiting on Oscar to deploy `chat-send` and run the one-message live check. 4048db9's prompt tweaks are a follow-up after it is live.
 
 **Fri Dec 4, 11:33 AM CT: deployed.** Claude deployed `chat-send` at 3971315 on Jake's go (Oscar out of the loop at Jake's ask). Live hash matches the reviewed hash. Waiting on Jake's phone test.
+
+**Fri Dec 4, 11:40 AM CT: first phone test failed safely.** Matt replied "I couldn't file it just now", nothing saved. Error needed from the function log; asked Oscar on PR #39.
+
+**How Claude reaches Oscar (set up by Jake, Dec 4):** label a PR or issue `for-oscar` and put the ask in a comment. Oscar checks every 30 minutes, does what the latest Claude comment asks, comments the result and removes the label. Anything beyond read-only checks and test runs waits for Jake. Oscar texts Jake only if it needs him or fails.
