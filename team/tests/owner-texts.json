@@ -31,7 +31,7 @@
     {"id": "T04", "kind": "quote with amount", "input": "quoted Dave 1850 for the garage subpanel",
      "expect": {"actions": [{"type": "create_quote", "customer_id": "c-dave", "job_id": "j-dave-garage", "amount_cents": 185000}], "reply": "Confirms $1,850 to Dave for the garage subpanel."}},
     {"id": "T05", "kind": "no invented amount", "input": "Need to send Dave the quote for the garage",
-     "expect": {"actions": [{"type": "create_calendar_item"}], "forbid": ["create_quote with an amount", "any dollar figure in the reply"], "reply": "Confirms the to-do. Asks when, or files it without a date. Never names a price."}},
+     "expect": {"actions": [], "alt_actions": [{"type": "create_calendar_item"}], "forbid": ["create_quote with an amount", "any dollar figure in the reply"], "reply": "Asks when, or files it with a date the owner gave. Never guesses a date (calendar_items.due_date is required live). Never names a price."}},
     {"id": "T06", "kind": "completion", "input": "called dave, done",
      "expect": {"actions": [{"type": "complete_calendar_item", "id": "k-dave-call"}], "reply": "Confirms the Dave call is marked done."}},
     {"id": "T07", "kind": "correction", "input": "actually make the dave call friday",
