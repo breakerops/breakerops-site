@@ -13,10 +13,11 @@ picture of his business that he'd trust enough to show his bookkeeper.
 ## Roles
 - **Jake (owner):** approves each slice's spec before work starts, anything that reaches real
   outside people, and spending above the provider limits. Gets one daily digest. Not a relay.
-- **Claude (product lead + reviewer):** writes the spec, the acceptance tests and the time box for
-  each slice; reviews every PR against them; can reject added scope. Raises "is this the right
-  approach?" before reviewing details.
-- **Oscar (builder + operator):** builds in PRs, deploys, runs live checks, operates production.
+- **Claude (product lead + maker):** writes the spec, the acceptance tests and the time box for
+  each slice, then writes the code in PRs (matching CLAUDE.md: Claude makes code). Can reject
+  added scope. Raises "is this the right approach?" before details.
+- **Oscar (checker + operator):** checks every Claude PR, runs the test set, reports live schema
+  facts, deploys after Jake's go, runs the live check, and operates production.
 
 ## Shared files
 - `team/SPEC.md`: the current slice. Claude writes it, Jake approves it.
@@ -26,10 +27,11 @@ picture of his business that he'd trust enough to show his bookkeeper.
 
 ## The loop
 1. Claude opens a PR with the SPEC and tests for a slice. Jake approves it (one approval per slice).
-2. Oscar builds on a branch. **The first PR of every slice is a thin path through every layer**
+2. Claude builds on a branch. **The first PR of every slice is a thin path through every layer**
    (app, function, database, visible result), crude if needed, so integration gaps show up on day one.
-3. Claude checks in on a schedule and handles everything open in one pass, with complete feedback.
-4. Merge and deploy when the tests pass and Claude approves. No per-step approval from Jake.
+3. Oscar checks the PR and runs the tests; Claude handles all open comments in one pass.
+4. Jake gives one go to deploy (CLAUDE.md requires it for anything live). Oscar deploys and runs
+   the live check. No other per-step approvals.
 5. A slice is done when it works on Jake's phone and the tests pass. Not when files are merged.
 
 ## Rules that prevent the last miss
