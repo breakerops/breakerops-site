@@ -45,6 +45,10 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Mon Dec 7, noon CT: #38 and #39 merged to `main`** by Oscar on Jake's "Yes" (11:59 AM CT). Merge only, no deploy. `main` now has `chat-send.ts` sha256 `027eb05a...305`, same as live. Slice 1 is done.
 
+**Mon Dec 7, 1:30 PM CT: #40 run 25 of 25, 0 invented (Oscar), but T22's reply added a call reminder nobody asked about and called Thu Dec 3 a Wednesday.** T02 and T23 fixed.
+
+**Mon Dec 7, 3:20 PM CT: T22 fix pushed to #40.** Each calendar item in Matt's records now carries its weekday ("Thu, Dec 3"), so Matt never works it out himself, and Matt mentions an existing item only when the text is about it. Unit checks pass, including a new one for the weekday. `chat-send.ts` sha256 `1e08c9cf...bd91e`.
+
 **Next, in order:**
-1. Follow-up #40 (`slice1-prompt-tweaks`, now based on `main`): the 4048db9 prompt tweaks (T02, T22, T23). Oscar runs the 25-text set (a few cents). Bar: 22 of 25, 0 invented. Then Jake's deploy go for `chat-send` only, sha256 `6f86bc48...907396`.
+1. Follow-up #40: Oscar re-runs the 25-text set on the new head (a few cents). Bar: 22 of 25, 0 invented, and T22 and T25 replies clean. Then Jake's deploy go for `chat-send` only.
 2. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.

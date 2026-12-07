@@ -114,8 +114,10 @@ unit(!m.systemPrompt(base).includes("\u2014"), "prompt has no em dash");
   unit(v.kept.length === 1 && v.kept[0].title === "Larson gate code 4471", "note without a title keeps its body (T15, T18 bug)");
 }
 unit(m.VALUES.noteStatus === "pending", "note status matches the live CHECK (pending or confirmed)");
+unit(m.systemPrompt(base).includes('"due_date":"2026-12-03","due_time":null,"completed":false,"day":"Thu, Dec 3"'), "records give each calendar item its weekday (T22: Dec 3 is a Thursday)");
 
 console.log(`\nunit: ${unitFail ? unitFail + " failed" : "all passed"}`);
+
 if (!Deno.args.includes("--live")) Deno.exit(unitFail ? 1 : 0);
 
 // ---- live owner texts (paid, small) ----
