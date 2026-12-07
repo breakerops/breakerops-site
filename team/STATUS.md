@@ -4,15 +4,46 @@
 Target Wed Dec 2 · Hard stop Fri Dec 4
 
 - [x] Spec and 25 acceptance texts written (Claude, Nov 30)
-- [ ] Jake approves the spec (waiting; code starts only after his go)
+- [x] Jake approves the spec (go, Dec 1 morning, quoted on PR #38)
 - [x] Oscar posts the live column list for the 7 tables (PR #38, Dec 1)
 - [x] Spec updated for Oscar's review: key rules, cents rule, created_by, spend wording, daily call limit (Claude, Dec 1)
-- [ ] Oscar posts CHECK constraints, unique indexes and allowed status values
-- [ ] Claude opens the code PR (translator in chat-send + test runner)
-- [ ] Oscar checks it and runs the test set (pass: 22 of 25, zero invented values)
-- [ ] Jake gives the go, Oscar deploys and runs the live check
-- [ ] Jake tries it on his phone
+- [x] Oscar posts CHECK constraints, unique indexes and allowed status values (PR #39, Dec 1)
+- [x] Claude opens the code PR (translator in chat-send + test runner), Dec 1. Unit checks pass; live 25-text run needs the key, so Oscar runs it
+- [ ] Oscar checks it and runs the test set (pass: 22 of 25, zero invented values). First run 19 of 25; re-run on 3971315 23 of 25, 0 invented, PASS (Oscar, Dec 1 11:15 PM CT). Prompt tightened after (T02, T22, T23), one more re-run asked
+- [x] Jake gives the go, chat-send 3971315 deployed (Dec 4), grants applied (Dec 4)
+- [x] Jake tries it on his phone: works (Sun Dec 6, 11:54 AM CT, "Remind me to call John Tuesday about the panel" filed as a calendar item for Tue Dec 8, Matt replied with the date; Oscar's read on PR #39)
 
 **Off and frozen:** the reply_cost lane (OFF.sql run Nov 30, $0 spent). Cleanup PR after slice 1 works.
 
-**Dates:** on track only if Jake's go lands today, Dec 1. Each day of waiting moves the Dec 2 target a day. Hard stop Fri Dec 4 holds.
+**Dates (Dec 1, 6:30 PM CT):** code fixes are in (3971315). The Wed Dec 2 target now depends only on Oscar's live re-run (22 of 25, zero invented) and Jake's deploy go. No re-run posted yet. If it slips past Wed, cut first: questions (T08, T09, T16, T25) and quote updates, keeping dated items, notes, customers and jobs. Hard stop Fri Dec 4 holds.
+
+**Dates (Dec 2, 5:20 PM CT): Wed target missed.** Why: code and tests were ready Dec 1 11:16 PM CT (4048db9, sha256 `6f86bc48...907396` re-checked), but the last re-run and the deploy go both need Jake, and neither happened today. Nothing is broken and no new work is waiting on Claude. New target: re-run, deploy and phone try Thu Dec 3. If it is not live by Thu 5 PM CT, cut questions (T08, T09, T16, T25) and quote updates, and ship dated items, notes, customers and jobs. Hard stop Fri Dec 4 holds.
+
+**Open for Jake (morning Dec 2):** call Oscar for one more re-run (a few cents) on the prompt tweak, and give the deploy go. Key: the deployed `REPLY_ANTHROPIC_KEY` is the Nov 30 "matt-production" key, not the vault key Oscar tested with. Plan: keep it, no secret change; the one-message live check after deploy proves it, and if it fails Matt only says "I couldn't file it just now."
+
+**Dates (Thu Dec 3, 5:20 PM CT): Thu target missed. Hard stop is tomorrow, Fri Dec 4.** Why: no change since Dec 2. Still no re-run and no deploy go, both need Jake. Code unchanged at 4048db9, `chat-send.ts` sha256 `6f86bc48...907396` re-checked. Not cutting scope: the cut (questions, quote updates) would change the code and need its own re-run, so it adds a step without removing the blocker. To make Fri: Jake calls Oscar for the re-run (a few cents), and if it holds at 22 of 25 with 0 invented, gives the deploy go for `chat-send` only. If no go by end of Fri, the slice stops here and the miss goes in this file.
+
+**Dates (Fri Dec 4, 11:20 AM CT): hard stop day, 2x the target.** No change since Thu: no re-run, no deploy go, no new comments. Code still 4048db9, `chat-send.ts` sha256 `6f86bc48...907396` re-checked. The work is done and waits only on Jake. If there is no go by end of today, the slice stops here as built; next week starts by asking Jake whether to ship 4048db9 as is (re-run, then deploy go) or drop it, not by adding work.
+
+**Fri Dec 4, 11:40 AM CT: Jake's go to deploy 3971315** (passed 23 of 25, 0 invented), quoted on PR #39. Waiting on Oscar to deploy `chat-send` and run the one-message live check. 4048db9's prompt tweaks are a follow-up after it is live.
+
+**Fri Dec 4, 11:33 AM CT: deployed.** Claude deployed `chat-send` at 3971315 on Jake's go (Oscar out of the loop at Jake's ask). Live hash matches the reviewed hash. Waiting on Jake's phone test.
+
+**Fri Dec 4, 11:40 AM CT: first phone test failed safely.** Matt replied "I couldn't file it just now", nothing saved. Error needed from the function log; asked Oscar on PR #39.
+
+**How Claude reaches Oscar (set up by Jake, Dec 4):** label a PR or issue `for-oscar` and put the ask in a comment. Oscar checks every 30 minutes, does what the latest Claude comment asks, comments the result and removes the label. Anything beyond read-only checks and test runs waits for Jake. Oscar texts Jake only if it needs him or fails.
+
+**Fri Dec 4, 11:45 AM CT: cause found (Oscar's log read, PR #39).** `permission denied for table calendar_items`: the service role has no INSERT on `calendar_items`, and none on `info_notes` either. The Haiku call itself worked, so the deployed key is proven. Nothing half-saved: only the `inbound_messages` source row exists. The code is fine; the live grants never matched what the spec assumed. Fix is one SQL grant to `service_role` only (server-side role, not reachable with the publishable key). Needs Jake's go because it is SQL on the live database. Proposed SQL and a read-only grants check for Oscar are on PR #39. No redeploy needed.
+
+**Fri Dec 4, 11:47 AM CT: grants applied** by Oscar on Jake's go (relayed via Main), from `backend/reminders/slice1-service-role-grants.sql` at e93ac00, sha256 `d677da7b...57528c` (Claude re-checked: matches the branch). `service_role` only; ACL diff shows only `calendar_items`, `info_notes` and `cabinet_quotes` changed. No redeploy. Next: Jake sends one test text to Matt.
+
+**Fri Dec 4, 7:50 PM CT: hard stop reached, slice not proven yet.** Oscar's read: no test text since the grants (0 new `inbound_messages`, no `chat-send` requests). Everything is live and waiting on one text from Jake. No new work until then: the next step is Jake's test, then either done or the error, not more building.
+
+**Sun Dec 6, 7:30 PM CT: slice 1 works on Jake's phone.** Done two days after the hard stop because the phone test waited, not the code.
+
+**Mon Dec 7, 11:20 AM CT: #39 now matches live.** Its head had the 4048db9 prompt tweaks (sha256 `6f86bc48...907396`), not the live 3971315 (`027eb05a...305`), so merging it would have put unreviewed-for-live code on `main`. `chat-send.ts` on `slice1-code` is back to 3971315, sha256 `027eb05a7f1d2ef7495e5ba4c6df841e935652015f7824d3e8c5e68d9e166305`, unit checks pass. The tweaks moved to their own branch, `slice1-prompt-tweaks`.
+
+**Next, in order:**
+1. Oscar checks #38 and #39, then Jake's go to merge #38 then #39 to `main`, so `main` matches what is live. Until then a deploy from `main` would remove Matt's filing.
+2. Follow-up PR (`slice1-prompt-tweaks`): the 4048db9 prompt tweaks (T02, T22, T23), one re-run, then a deploy go.
+3. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
