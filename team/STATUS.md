@@ -43,7 +43,8 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Mon Dec 7, 11:20 AM CT: #39 now matches live.** Its head had the 4048db9 prompt tweaks (sha256 `6f86bc48...907396`), not the live 3971315 (`027eb05a...305`), so merging it would have put unreviewed-for-live code on `main`. `chat-send.ts` on `slice1-code` is back to 3971315, sha256 `027eb05a7f1d2ef7495e5ba4c6df841e935652015f7824d3e8c5e68d9e166305`, unit checks pass. The tweaks moved to their own branch, `slice1-prompt-tweaks`.
 
+**Mon Dec 7, noon CT: #38 and #39 merged to `main`** by Oscar on Jake's "Yes" (11:59 AM CT). Merge only, no deploy. `main` now has `chat-send.ts` sha256 `027eb05a...305`, same as live. Slice 1 is done.
+
 **Next, in order:**
-1. Oscar checks #38 and #39, then Jake's go to merge #38 then #39 to `main`, so `main` matches what is live. Until then a deploy from `main` would remove Matt's filing.
-2. Follow-up PR (`slice1-prompt-tweaks`): the 4048db9 prompt tweaks (T02, T22, T23), one re-run, then a deploy go.
-3. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
+1. Follow-up #40 (`slice1-prompt-tweaks`, now based on `main`): the 4048db9 prompt tweaks (T02, T22, T23). Oscar runs the 25-text set (a few cents). Bar: 22 of 25, 0 invented. Then Jake's deploy go for `chat-send` only, sha256 `6f86bc48...907396`.
+2. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
