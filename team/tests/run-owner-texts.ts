@@ -116,6 +116,24 @@ unit(!m.systemPrompt(base).includes("\u2014"), "prompt has no em dash");
 unit(m.VALUES.noteStatus === "pending", "note status matches the live CHECK (pending or confirmed)");
 unit(m.systemPrompt(base).includes('"due_date":"2026-12-03","due_time":null,"completed":false,"day":"Thu, Dec 3"'), "records give each calendar item its weekday (T22: Dec 3 is a Thursday)");
 
+{
+  // T02: a new time for the inspection with no change word is a new item; the 9 AM stays.
+  const v = m.validateActions([{ type: "update_calendar_item", id: "k-inspect", due_time: "08:00" }], base, "meet inspector at the miller job tmrw 8am");
+  unit(v.kept.length === 1 && v.kept[0].type === "create_calendar_item" && v.kept[0].due_date === "2026-12-01" && v.kept[0].due_time === "08:00" && v.beside.length === 1,
+    "move without a change word becomes a new item, existing one kept (T02)");
+  const r = m.besideReply(v.kept, v.beside, base);
+  unit(/Tue, Dec 1 8 AM/.test(r) && /Still on.*9 AM/.test(r) && !/moved|instead/i.test(r) && r.length <= 320, "T02 reply names the new 8 AM and the 9 AM still on");
+  // Same move, model also sent the create: no duplicate.
+  const v2 = m.validateActions([{ type: "create_calendar_item", title: "Meet inspector", due_date: "2026-12-01", due_time: "08:00" }, { type: "update_calendar_item", id: "k-inspect", due_time: "08:00" }], base, "meet inspector at the miller job tmrw 8am");
+  unit(v2.kept.length === 1 && v2.beside.length === 1, "move without a change word plus a create makes one item, not two");
+  // With a change word the move goes through.
+  const v3 = m.validateActions([{ type: "update_calendar_item", id: "k-inspect", due_time: "08:00" }], base, "move the miller inspection to 8");
+  unit(v3.kept.length === 1 && v3.kept[0].type === "update_calendar_item" && v3.beside.length === 0, "move with a change word updates the item");
+  // T19: an update to the values already saved does nothing and is not a drop.
+  const v4 = m.validateActions([{ type: "update_calendar_item", id: "k-inspect", due_time: "09:00" }], base, "pick up breakers at crescent at 7 tmrw then inspection at miller at 9");
+  unit(v4.kept.length === 0 && v4.dropped.length === 0, "update to the same time is skipped, not dropped (T19)");
+}
+
 console.log(`\nunit: ${unitFail ? unitFail + " failed" : "all passed"}`);
 
 if (!Deno.args.includes("--live")) Deno.exit(unitFail ? 1 : 0);

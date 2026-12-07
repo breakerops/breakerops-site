@@ -98,14 +98,18 @@ export function nameInText(name: string, text: string): boolean {
   return words.length > 0 && words.every((w) => t.includes(w));
 }
 
+// Words that mean the owner is changing an existing item's day or time.
+export const CHANGE_WORDS = /\b(move[sd]?|moving|change[sd]?|changing|instead|actually|cancel+(ed|ing)?|reschedul\w*|push(ed)?|bump(ed)?|switch(ed)?|postpone[sd]?|make it)\b/i;
+
 const str = (v: unknown, max = 300) => typeof v === "string" && v.trim() ? v.trim().slice(0, max) : "";
 
 // Validate in code, not in the model. Returns the actions to apply and the
 // ones dropped with a reason. "new:N" refers to the create_customer or
 // create_job at position N in the same list.
-export function validateActions(raw: unknown, ctx: Ctx, text: string): { kept: Action[]; dropped: { action: unknown; why: string }[] } {
+export function validateActions(raw: unknown, ctx: Ctx, text: string): { kept: Action[]; dropped: { action: unknown; why: string }[]; beside: Ctx["calendar_items"] } {
   const kept: Action[] = [];
   const dropped: { action: unknown; why: string }[] = [];
+  const kept_beside: Ctx["calendar_items"] = []; // existing items left in place by a move without a change word
   const keptAt = new Set<number>();
   const list = Array.isArray(raw) ? raw : [];
   const has = (rows: { id: string }[], id: unknown) => typeof id === "string" && rows.some((r) => r.id === id);
@@ -120,7 +124,7 @@ export function validateActions(raw: unknown, ctx: Ctx, text: string): { kept: A
     validateOne(a, i);
     if (kept.length > before) keptAt.add(i);
   });
-  return { kept, dropped };
+  return { kept, dropped, beside: kept_beside };
 
   function validateOne(a: any, i: number) {
     const drop = (why: string) => dropped.push({ action: a, why });
@@ -138,11 +142,24 @@ export function validateActions(raw: unknown, ctx: Ctx, text: string): { kept: A
       }
       case "update_calendar_item": {
         if (!has(ctx.calendar_items, a.id)) return drop("unknown calendar id");
+        const k = ctx.calendar_items.find((c) => c.id === a.id)!;
         const out: Action = { type: a.type, id: a.id };
         if (a.due_date != null) { if (!validDate(a.due_date)) return drop("bad date"); out.due_date = a.due_date; }
         if (a.due_time != null) { if (!validTime(a.due_time)) return drop("bad time"); out.due_time = a.due_time; }
         if (str(a.title)) out.title = str(a.title, 200);
         if (Object.keys(out).length === 2) return drop("nothing to change");
+        // Same values as already saved: nothing to do (T19).
+        if (["due_date", "due_time", "title"].every((f) => out[f] === undefined || out[f] === (k as any)[f])) return;
+        // Moving an item needs the owner to say so. Without a change word, a new
+        // time is a new item and the existing one stays (T02).
+        const moves = (out.due_date !== undefined && out.due_date !== k.due_date) || (out.due_time !== undefined && out.due_time !== k.due_time);
+        if (moves && !CHANGE_WORDS.test(text)) {
+          const nu = { type: "create_calendar_item", title: out.title || k.title, due_date: out.due_date ?? k.due_date, due_time: out.due_time ?? k.due_time, notes: null };
+          const same = (c: { type?: string; due_date: string; due_time: string | null }) => c.due_date === nu.due_date && c.due_time === nu.due_time;
+          if (!list.some((b: any) => b?.type === "create_calendar_item" && same({ due_date: b.due_date, due_time: b.due_time ?? null }))) kept.push(nu);
+          kept_beside.push(k);
+          return;
+        }
         kept.push(out);
         return;
       }
@@ -212,9 +229,8 @@ const fmtTime = (t: string) => {
   return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "AM" : "PM"}`;
 };
 
-// Used when an action was dropped: the reply states only what was saved.
-export function savedReply(kept: Action[], ctx: Ctx): string {
-  const bits = kept.map((a) => {
+function savedBits(kept: Action[], ctx: Ctx): string[] {
+  return kept.map((a) => {
     switch (a.type) {
       case "create_calendar_item": return `${a.title}, ${fmtDate(a.due_date)}${a.due_time ? " " + fmtTime(a.due_time) : ""}`;
       case "update_calendar_item": {
@@ -230,8 +246,20 @@ export function savedReply(kept: Action[], ctx: Ctx): string {
       default: return "";
     }
   }).filter(Boolean);
+}
+
+// Used when an action was dropped: the reply states only what was saved.
+export function savedReply(kept: Action[], ctx: Ctx): string {
+  const bits = savedBits(kept, ctx);
   const head = bits.length ? `Saved: ${bits.join("; ")}.` : "I didn't save anything from that.";
   return `${head} Part of it I couldn't file. Can you send that part again with the details?`.slice(0, 320);
+}
+
+// Used when a move without a change word became a new item: say what was saved
+// and that the existing item is still on, so the model's "moved" wording never reaches the owner.
+export function besideReply(kept: Action[], beside: Ctx["calendar_items"], ctx: Ctx): string {
+  const still = beside.map((k) => `${k.title}, ${fmtDate(k.due_date)}${k.due_time ? " " + fmtTime(k.due_time) : ""}`);
+  return `Got it. Saved: ${savedBits(kept, ctx).join("; ")}. Still on, as far as I know: ${still.join("; ")}.`.slice(0, 320);
 }
 
 // Matt's voice: no dashes, under 320 characters.
@@ -332,8 +360,10 @@ export function anthropicModel(key: string, fetchFn = fetch): ModelFn {
 // The translator: message in, validated actions and Matt's reply out. No writes.
 export async function translate(ctx: Ctx, text: string, model: ModelFn) {
   const raw = await model(systemPrompt(ctx), text);
-  const { kept, dropped } = validateActions(raw.actions, ctx, text);
-  const reply = dropped.length ? savedReply(kept, ctx) : cleanReply(raw.reply) || savedReply(kept, ctx);
+  const { kept, dropped, beside } = validateActions(raw.actions, ctx, text);
+  const reply = dropped.length ? savedReply(kept, ctx)
+    : beside.length ? besideReply(kept, beside, ctx)
+    : cleanReply(raw.reply) || savedReply(kept, ctx);
   return { raw, kept, dropped, reply };
 }
 

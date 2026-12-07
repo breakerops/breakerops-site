@@ -49,6 +49,10 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Mon Dec 7, 3:20 PM CT: T22 fix pushed to #40.** Each calendar item in Matt's records now carries its weekday ("Thu, Dec 3"), so Matt never works it out himself, and Matt mentions an existing item only when the text is about it. Unit checks pass, including a new one for the weekday. `chat-send.ts` sha256 `1e08c9cf...bd91e`.
 
+**Mon Dec 7, 3:30 PM CT: Oscar's two runs on 8cfb303: 23 of 25 both, 0 invented, T22 fixed.** T02 failed both runs: Matt moved the 9 AM inspection to 8 AM without being asked. T23 and T05 sometimes save an extra note when asked to text a customer.
+
+**Mon Dec 7, 5:20 PM CT: T02 fixed in code, not the prompt.** The prompt already forbade the move and Haiku did it anyway, so the check now lives in `validateActions`: changing an existing item's day or time needs a change word in the text (move, change, instead, actually, cancel, reschedule, push, bump, switch, postpone, make it). Without one, Matt saves a new item, leaves the existing one alone, and the reply says both. An update to values already saved is skipped (T19). 5 new unit checks, all pass. `chat-send.ts` sha256 `354887c9...c8d0`. T23 and T05 left as is: the extra note is harmless and the bar is met, so no more prompt churn.
+
 **Next, in order:**
-1. Follow-up #40: Oscar re-runs the 25-text set on the new head (a few cents). Bar: 22 of 25, 0 invented, and T22 and T25 replies clean. Then Jake's deploy go for `chat-send` only.
+1. Follow-up #40: Oscar re-runs the 25-text set on the new head (a few cents). Bar: 22 of 25, 0 invented, T02 saves a new 8 AM item and leaves the 9 AM. Then Jake's deploy go for `chat-send` only.
 2. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
