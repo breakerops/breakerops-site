@@ -41,7 +41,9 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Sun Dec 6, 7:30 PM CT: slice 1 works on Jake's phone.** Done two days after the hard stop because the phone test waited, not the code.
 
+**Mon Dec 7, 11:20 AM CT: #39 now matches live.** Its head had the 4048db9 prompt tweaks (sha256 `6f86bc48...907396`), not the live 3971315 (`027eb05a...305`), so merging it would have put unreviewed-for-live code on `main`. `chat-send.ts` on `slice1-code` is back to 3971315, sha256 `027eb05a7f1d2ef7495e5ba4c6df841e935652015f7824d3e8c5e68d9e166305`, unit checks pass. The tweaks moved to their own branch, `slice1-prompt-tweaks`.
+
 **Next, in order:**
-1. Merge #38 then #39 to `main` (Jake's go), so `main` matches what is live. Until then a deploy from `main` would remove Matt's filing.
-2. Follow-up PR: the 4048db9 prompt tweaks (T02, T22, T23), one re-run, then a deploy go.
+1. Oscar checks #38 and #39, then Jake's go to merge #38 then #39 to `main`, so `main` matches what is live. Until then a deploy from `main` would remove Matt's filing.
+2. Follow-up PR (`slice1-prompt-tweaks`): the 4048db9 prompt tweaks (T02, T22, T23), one re-run, then a deploy go.
 3. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
