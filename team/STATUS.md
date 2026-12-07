@@ -10,8 +10,8 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 - [x] Oscar posts CHECK constraints, unique indexes and allowed status values (PR #39, Dec 1)
 - [x] Claude opens the code PR (translator in chat-send + test runner), Dec 1. Unit checks pass; live 25-text run needs the key, so Oscar runs it
 - [ ] Oscar checks it and runs the test set (pass: 22 of 25, zero invented values). First run 19 of 25; re-run on 3971315 23 of 25, 0 invented, PASS (Oscar, Dec 1 11:15 PM CT). Prompt tightened after (T02, T22, T23), one more re-run asked
-- [ ] Jake gives the go, Oscar deploys and runs the live check
-- [ ] Jake tries it on his phone
+- [x] Jake gives the go, chat-send 3971315 deployed (Dec 4), grants applied (Dec 4)
+- [x] Jake tries it on his phone: works (Sun Dec 6, 11:54 AM CT, "Remind me to call John Tuesday about the panel" filed as a calendar item for Tue Dec 8, Matt replied with the date; Oscar's read on PR #39)
 
 **Off and frozen:** the reply_cost lane (OFF.sql run Nov 30, $0 spent). Cleanup PR after slice 1 works.
 
@@ -38,3 +38,10 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 **Fri Dec 4, 11:47 AM CT: grants applied** by Oscar on Jake's go (relayed via Main), from `backend/reminders/slice1-service-role-grants.sql` at e93ac00, sha256 `d677da7b...57528c` (Claude re-checked: matches the branch). `service_role` only; ACL diff shows only `calendar_items`, `info_notes` and `cabinet_quotes` changed. No redeploy. Next: Jake sends one test text to Matt.
 
 **Fri Dec 4, 7:50 PM CT: hard stop reached, slice not proven yet.** Oscar's read: no test text since the grants (0 new `inbound_messages`, no `chat-send` requests). Everything is live and waiting on one text from Jake. No new work until then: the next step is Jake's test, then either done or the error, not more building.
+
+**Sun Dec 6, 7:30 PM CT: slice 1 works on Jake's phone.** Done two days after the hard stop because the phone test waited, not the code.
+
+**Next, in order:**
+1. Merge #38 then #39 to `main` (Jake's go), so `main` matches what is live. Until then a deploy from `main` would remove Matt's filing.
+2. Follow-up PR: the 4048db9 prompt tweaks (T02, T22, T23), one re-run, then a deploy go.
+3. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
