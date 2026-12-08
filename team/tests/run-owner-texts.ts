@@ -112,6 +112,10 @@ unit(!m.systemPrompt(base).includes("\u2014"), "prompt has no em dash");
 {
   const v = m.validateActions([{ type: "create_note", body: "Larson gate code 4471" }], base, "Larson's gate code is 4471");
   unit(v.kept.length === 1 && v.kept[0].title === "Larson gate code 4471", "note without a title keeps its body (T15, T18 bug)");
+  const n = m.validateActions([{ type: "create_note", title: "Miller basement outlets", notes: "2 more outlets in the basement, ok to $180 each" }], base, "Miller wants 2 more outlets in the basement, said ok to $180 each");
+  unit(n.kept.length === 1 && n.kept[0].body === "2 more outlets in the basement, ok to $180 each", "note text sent as notes is kept, not dropped as empty (T15)");
+  const n2 = m.validateActions([{ type: "create_note", title: "Outlets", notes: "2 outlets at $250 each" }], base, "2 more outlets, ok to $180 each");
+  unit(n2.kept.length === 0, "note text sent as notes still drops an untexted dollar figure");
 }
 unit(m.VALUES.noteStatus === "pending", "note status matches the live CHECK (pending or confirmed)");
 unit(m.systemPrompt(base).includes('"due_date":"2026-12-03","due_time":null,"completed":false,"day":"Thu, Dec 3"'), "records give each calendar item its weekday (T22: Dec 3 is a Thursday)");

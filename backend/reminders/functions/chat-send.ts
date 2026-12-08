@@ -208,7 +208,8 @@ export function validateActions(raw: unknown, ctx: Ctx, text: string): { kept: A
         return;
       }
       case "create_note": {
-        const body = str(a.body, 2000);
+        // Haiku sometimes puts a note's text in `notes`. Take it rather than lose a change order (T15, T22).
+        const body = str(a.body, 2000) || str(a.notes, 2000);
         if (!body) return drop("empty note");
         // A note without a title keeps its body; the title is the body's first words.
         const title = str(a.title, 120) || body.split(/\s+/).slice(0, 6).join(" ").slice(0, 120);
@@ -318,7 +319,7 @@ export const TOOL = {
             title: { type: "string", description: "Short label. Required for calendar items, jobs and notes." },
             due_date: { type: "string", description: "YYYY-MM-DD" },
             due_time: { type: "string", description: "HH:MM 24h, only if a time was texted" },
-            notes: { type: "string" },
+            notes: { type: "string", description: "Calendar items only. A note's text goes in body." },
             name: { type: "string" },
             phone: { type: "string" },
             address: { type: "string" },
@@ -326,7 +327,7 @@ export const TOOL = {
             job_id: { type: "string", description: "Existing job id or new:N" },
             amount_cents: { type: "integer" },
             state: { type: "string", enum: ["won", "lost"] },
-            body: { type: "string" },
+            body: { type: "string", description: "The note's text, for create_note." },
           },
           required: ["type"],
         },
