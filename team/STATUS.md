@@ -59,7 +59,10 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Tue Dec 8, 7:20 AM CT: #40 ready for Jake.** Oscar's runs on e19fbe3 (Mon 9:35 PM CT): 25 of 25 twice, 0 invented. T02, T15, T19, T22, T23 all read right. `chat-send.ts` sha256 `8c45b501adad719f73d6dd6cb8df45cfd212e4e660c1d46260b77aab8d8f6e78`. One nit left as a follow-up, not a blocker: T15's reply says the outlets were "added to the job" when a note was saved. Fixing it means another prompt change and re-run, so it waits.
 
+**Wed Dec 9, 2:57 PM CT: #40 deployed.** Oscar deployed `chat-send` on Jake's go ("yes to deploy it", 2:55 PM CT, quoted on #40). Deploy only, #40 not merged. Live hash `8c45b501...6f78`, 34,844 bytes, matches the reviewed hash (Oscar), and Claude re-checked the file on head d17d91d: same hash. No database, secret or grants change.
+
 **Next, in order:**
-1. Jake's go: deploy `chat-send` at e19fbe3 (sha256 above), then merge #40 so `main` matches live. After deploy: hash the live function against the reviewed hash, and Jake sends one test text.
-2. Follow-up: reply says "noted" when only a note was saved (T15 nit).
-3. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
+1. Jake sends one test text to Matt, then Oscar reads back what was filed (read-only).
+2. Jake's go to merge #40, so `main` matches live. Until then a deploy from `main` would roll Matt back to the #39 version.
+3. Follow-up: reply says "noted" when only a note was saved (T15 nit).
+4. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
