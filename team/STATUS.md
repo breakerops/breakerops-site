@@ -61,8 +61,9 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Wed Dec 9, 2:57 PM CT: #40 deployed.** Oscar deployed `chat-send` on Jake's go ("yes to deploy it", 2:55 PM CT, quoted on #40). Deploy only, #40 not merged. Live hash `8c45b501...6f78`, 34,844 bytes, matches the reviewed hash (Oscar), and Claude re-checked the file on head d17d91d: same hash. No database, secret or grants change.
 
+**Wed Dec 9, 2:59 PM CT: #40 works on Jake's phone.** "Remind me to call John Friday about the panel" filed one calendar item, due Fri Dec 11, no time. Reply: "Got it. Call John about the panel, Fri Dec 11." Nothing dropped or failed, no errors in the `chat-send` log (Oscar's read-only check, 3:45 PM CT). The follow-up is done; only the merge is left.
+
 **Next, in order:**
-1. Jake sends one test text to Matt, then Oscar reads back what was filed (read-only).
-2. Jake's go to merge #40, so `main` matches live. Until then a deploy from `main` would roll Matt back to the #39 version.
-3. Follow-up: reply says "noted" when only a note was saved (T15 nit).
-4. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
+1. Jake's go to merge #40, so `main` matches live (`chat-send.ts` sha256 `8c45b501...6f78`). Until then a deploy from `main` would roll Matt back to the #39 version.
+2. Follow-up: reply says "noted" when only a note was saved (T15 nit).
+3. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
