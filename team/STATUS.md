@@ -43,7 +43,27 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Mon Dec 7, 11:20 AM CT: #39 now matches live.** Its head had the 4048db9 prompt tweaks (sha256 `6f86bc48...907396`), not the live 3971315 (`027eb05a...305`), so merging it would have put unreviewed-for-live code on `main`. `chat-send.ts` on `slice1-code` is back to 3971315, sha256 `027eb05a7f1d2ef7495e5ba4c6df841e935652015f7824d3e8c5e68d9e166305`, unit checks pass. The tweaks moved to their own branch, `slice1-prompt-tweaks`.
 
+**Mon Dec 7, noon CT: #38 and #39 merged to `main`** by Oscar on Jake's "Yes" (11:59 AM CT). Merge only, no deploy. `main` now has `chat-send.ts` sha256 `027eb05a...305`, same as live. Slice 1 is done.
+
+**Mon Dec 7, 1:30 PM CT: #40 run 25 of 25, 0 invented (Oscar), but T22's reply added a call reminder nobody asked about and called Thu Dec 3 a Wednesday.** T02 and T23 fixed.
+
+**Mon Dec 7, 3:20 PM CT: T22 fix pushed to #40.** Each calendar item in Matt's records now carries its weekday ("Thu, Dec 3"), so Matt never works it out himself, and Matt mentions an existing item only when the text is about it. Unit checks pass, including a new one for the weekday. `chat-send.ts` sha256 `1e08c9cf...bd91e`.
+
+**Mon Dec 7, 3:30 PM CT: Oscar's two runs on 8cfb303: 23 of 25 both, 0 invented, T22 fixed.** T02 failed both runs: Matt moved the 9 AM inspection to 8 AM without being asked. T23 and T05 sometimes save an extra note when asked to text a customer.
+
+**Mon Dec 7, 5:20 PM CT: T02 fixed in code, not the prompt.** The prompt already forbade the move and Haiku did it anyway, so the check now lives in `validateActions`: changing an existing item's day or time needs a change word in the text (move, change, instead, actually, cancel, reschedule, push, bump, switch, postpone, make it). Without one, Matt saves a new item, leaves the existing one alone, and the reply says both. An update to values already saved is skipped (T19). 5 new unit checks, all pass. `chat-send.ts` sha256 `354887c9...c8d0`. T23 and T05 left as is: the extra note is harmless and the bar is met, so no more prompt churn.
+
+**Mon Dec 7, 7:32 PM CT: Oscar's two runs on e6d0f2f: 23 and 22 of 25, 0 invented. T02 and T19 fixed.** New: T15 failed both runs. Haiku put the change order's text in `notes` instead of `body`, the validator dropped it as an empty note, and Matt asked the owner to resend. Same cause as T22's run 1 miss.
+
+**Mon Dec 7, 9:20 PM CT: T15 fix pushed to #40.** A note's text is taken from `notes` when `body` is empty, and the tool schema now says which field each type uses. The dollar check still applies. 2 new unit checks, all pass. `chat-send.ts` sha256 `8c45b501...6f78`.
+
+**Tue Dec 8, 7:20 AM CT: #40 ready for Jake.** Oscar's runs on e19fbe3 (Mon 9:35 PM CT): 25 of 25 twice, 0 invented. T02, T15, T19, T22, T23 all read right. `chat-send.ts` sha256 `8c45b501adad719f73d6dd6cb8df45cfd212e4e660c1d46260b77aab8d8f6e78`. One nit left as a follow-up, not a blocker: T15's reply says the outlets were "added to the job" when a note was saved. Fixing it means another prompt change and re-run, so it waits.
+
+**Wed Dec 9, 2:57 PM CT: #40 deployed.** Oscar deployed `chat-send` on Jake's go ("yes to deploy it", 2:55 PM CT, quoted on #40). Deploy only, #40 not merged. Live hash `8c45b501...6f78`, 34,844 bytes, matches the reviewed hash (Oscar), and Claude re-checked the file on head d17d91d: same hash. No database, secret or grants change.
+
+**Wed Dec 9, 2:59 PM CT: #40 works on Jake's phone.** "Remind me to call John Friday about the panel" filed one calendar item, due Fri Dec 11, no time. Reply: "Got it. Call John about the panel, Fri Dec 11." Nothing dropped or failed, no errors in the `chat-send` log (Oscar's read-only check, 3:45 PM CT). The follow-up is done; only the merge is left.
+
 **Next, in order:**
-1. Oscar checks #38 and #39, then Jake's go to merge #38 then #39 to `main`, so `main` matches what is live. Until then a deploy from `main` would remove Matt's filing.
-2. Follow-up PR (`slice1-prompt-tweaks`): the 4048db9 prompt tweaks (T02, T22, T23), one re-run, then a deploy go.
+1. Jake's go to merge #40, so `main` matches live (`chat-send.ts` sha256 `8c45b501...6f78`). Until then a deploy from `main` would roll Matt back to the #39 version.
+2. Follow-up: reply says "noted" when only a note was saved (T15 nit).
 3. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
