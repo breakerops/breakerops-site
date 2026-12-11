@@ -63,7 +63,8 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Wed Dec 9, 2:59 PM CT: #40 works on Jake's phone.** "Remind me to call John Friday about the panel" filed one calendar item, due Fri Dec 11, no time. Reply: "Got it. Call John about the panel, Fri Dec 11." Nothing dropped or failed, no errors in the `chat-send` log (Oscar's read-only check, 3:45 PM CT). The follow-up is done; only the merge is left.
 
-**Next, in order:**
-1. Jake's go to merge #40, so `main` matches live (`chat-send.ts` sha256 `8c45b501...6f78`). Until then a deploy from `main` would roll Matt back to the #39 version.
-2. Follow-up: reply says "noted" when only a note was saved (T15 nit).
-3. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
+**Thu Dec 10, 1:06 PM CT: #40 merged to `main`** by Oscar on Jake's "Yes" (1:05 PM CT, quoted on #40). Merge only, no deploy. Merge commit 4cc6951. `chat-send.ts` on `main` is sha256 `8c45b501adad719f73d6dd6cb8df45cfd212e4e660c1d46260b77aab8d8f6e78`, same as live (Oscar, Claude re-checked). Slice 1 and its follow-up are done; `main` matches production for `chat-send`.
+
+**Next, in order (none started, each needs Jake to pick it):**
+1. Follow-up: reply says "noted" when only a note was saved (T15 nit). Prompt change plus one re-run.
+2. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`. Live SQL and function changes, so Jake's go per step.
