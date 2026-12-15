@@ -2,23 +2,23 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BreakerOps | Google, ChatGPT and Microsoft ads</title><meta name="description" content="We run your ads on Google, ChatGPT and Microsoft, show you what you spent and what came back, and write down every change."><link rel="canonical" href="https://www.breakerops.com/ads/">
 <meta name="theme-color" content="#15181b">
-<meta property="og:title" content="BreakerOps | Google, ChatGPT and Microsoft ads"><meta property="og:description" content="We run your ads on Google, ChatGPT and Microsoft, show you what you spent and what came back, and write down every change."><meta property="og:site_name" content="BreakerOps"><meta property="og:type" content="website"><meta property="og:url" content="https://www.breakerops.com/ads/"><meta property="og:image" content="https://www.breakerops.com/ads/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="BreakerOps | Google, ChatGPT and Microsoft ads"><meta property="og:description" content="We run your ads on Google, ChatGPT and Microsoft, show you what you spent and what came back, and write down every change."><meta property="og:site_name" content="BreakerOps"><meta property="og:type" content="website"><meta property="og:url" content="https://www.breakerops.com/ads/"><meta property="og:image" content="https://www.breakerops.com/ads/social.png?v=2"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/brand-icon-v2.png" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4" sizes="180x180">
 <link rel="preload" href="/ads/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ads/ads.css?v=5">
+<link rel="stylesheet" href="/ads/ads.css?v=6">
 <style>
 /* The first screen is the only thing in view: taller than any phone's toolbar, content placed in the safe part. */
 .first{min-height:100vh;min-height:100lvh;display:flex;flex-direction:column}
 .first .st{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;flex-direction:column;justify-content:center;padding-bottom:84px;width:100%}
 .first h1{font-size:clamp(37px,11.8vw,92px);letter-spacing:-.04em}
-.first h1 span{display:block;white-space:nowrap;width:fit-content;padding-bottom:.17em;margin-bottom:.13em;background:linear-gradient(#fff,#fff) 0 100%/100% .1em no-repeat;animation:bar .7s cubic-bezier(.2,.8,.2,1) backwards}
+.first h1 span{display:block;white-space:nowrap;width:fit-content;padding-bottom:.17em;margin-bottom:.13em;background:var(--bar,linear-gradient(#fff,#fff)) 0 100%/100% .1em no-repeat;animation:bar .7s cubic-bezier(.2,.8,.2,1) backwards}
 .first h1 span:nth-child(2){animation-delay:.12s}.first h1 span:nth-child(3){animation-delay:.24s}.first h1 span:nth-child(4){animation-delay:.36s}
 @keyframes bar{from{background-size:0 .1em}}
 .mono{font-family:var(--mono);font-weight:500;font-size:16px;line-height:1.6}
 .first .mono{text-wrap:balance;margin:26px 0 34px;max-width:34em}
 .scr{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:72px;padding-bottom:72px}
 .svc{display:grid;gap:38px;width:100%}
-.svc h2,.con h2{font-size:clamp(36px,10.2vw,68px);border-top:8px solid;padding-top:26px}
+.svc h2{font-size:clamp(36px,10.2vw,68px);padding-top:34px;background:var(--bar) 0 0/100% 8px no-repeat}
 .svc .btn{margin-top:28px}.svc p{font-size:19px;margin-top:22px;max-width:27em}
 .orb{margin:0}.orb canvas{display:block;width:100%;max-width:250px;aspect-ratio:1;margin:0 auto}
 .orb figcaption{text-align:center;text-wrap:balance;margin-top:30px}.orb figcaption span{display:block;color:var(--mut);font-size:15px}
@@ -39,11 +39,12 @@
 .talk h2{font-size:clamp(36px,10.2vw,68px);outline:none}
 .in{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateX(24px)}}
 .opts{display:grid;margin:30px 0 34px}
-.opts button{display:flex;align-items:center;gap:16px;min-height:74px;border:0;border-bottom:3px solid #fff;background:none;color:#fff;font:600 clamp(26px,7.2vw,38px)/1 var(--disp);letter-spacing:-.025em;text-align:left;padding:0 4px;cursor:pointer}
-.opts i{flex:none;width:24px;height:24px;border-radius:50%;border:3px solid var(--k,#fff);transition:box-shadow .15s}
-.opts button[aria-pressed=true]{border-color:var(--k,#fff)}.opts button[aria-pressed=true] i{background:var(--k,#fff);box-shadow:0 0 0 7px #ffffff26}
-.say{display:block;width:100%;margin:40px 0 0;border:0;border-bottom:8px solid #fff;border-radius:0;background:none;color:#fff;font:600 clamp(26px,7.4vw,44px)/1.2 var(--disp);letter-spacing:-.025em;padding:0 0 14px;outline:none;caret-color:#fff}
-.say::placeholder{color:#7d868d;opacity:1}.say:focus{border-color:var(--k,#fff)}
+.opts button{display:flex;align-items:center;gap:16px;min-height:76px;border:0;background:linear-gradient(#4c545b,#4c545b) 0 100%/100% 3px no-repeat;color:#fff;font:600 clamp(26px,7.2vw,38px)/1 var(--disp);letter-spacing:-.025em;text-align:left;padding:0 4px;cursor:pointer}
+.opts .dot{flex:none;width:26px;height:26px;margin:0}.opts .dot.n{border:3px solid #8b959d}
+.opts button[aria-pressed=true]{background:var(--bar) 0 100%/100% 8px no-repeat}
+.opts svg{margin-left:auto;opacity:0;transform:scale(.6);transition:.18s}.opts button[aria-pressed=true] svg{opacity:1;transform:none}
+.say{display:block;width:100%;margin:40px 0 0;appearance:none;-webkit-appearance:none;border:0;border-radius:0;background:var(--bar,linear-gradient(#fff,#fff)) 0 100%/100% 8px no-repeat;color:#fff;font:600 clamp(26px,7.4vw,44px)/1.2 var(--disp);letter-spacing:-.025em;padding:0 0 22px;outline:none;caret-color:#fff}
+.say::placeholder{color:#7d868d;opacity:1}
 .how{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:460px}
 .how button{min-height:68px;border:3px solid #fff;border-radius:6px;background:none;color:#fff;font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:-.02em;cursor:pointer}.how button[aria-pressed=true]{background:#fff;color:var(--navy)}
 .slot{min-height:116px;padding-top:32px}.slot .say{margin:0;animation:grow .35s cubic-bezier(.2,.8,.2,1)}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
@@ -60,15 +61,15 @@ footer{margin-top:0}
 @media(max-height:500px) and (orientation:landscape){.top{padding-top:10px;padding-bottom:6px}.first .st{min-height:calc(100svh - 64px);padding-bottom:18px}.first h1{font-size:clamp(30px,11vh,52px)}.first .mono{margin:10px 0 14px}}
 </style></head><body>
 <div class="first"><header class="wrap top" style="width:100%"><a class="brand" href="/ads/">BreakerOps</a><a class="nav" href="#contact">Contact</a></header>
-<div class="wrap st"><h1><span>We run your ads</span> <span>on Google,</span> <span>ChatGPT</span> <span>and Microsoft.</span></h1>
+<div class="wrap st"><h1><span>We run your ads</span> <span style="--bar:var(--g)">on Google,</span> <span>ChatGPT</span> <span style="--bar:var(--m)">and Microsoft.</span></h1>
 <p class="mono">Choose one, or run any mix.</p>
 <div><a class="btn" href="#contact">Talk to us</a></div></div></div>
 <main>
-<section class="wrap scr"><div class="svc"><div><h2>Google ads.<br>Be there when they&nbsp;search.</h2><p>We set up your ads, write them, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="Google">Ask about Google ads</a></div>
+<section class="wrap scr"><div class="svc"><div><h2 style="--bar:var(--g)">Google ads.<br>Be there when they&nbsp;search.</h2><p>We set up your ads, write them, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="Google">Ask about Google ads</a></div>
 <figure class="orb"><canvas data-draw="g" id="og" aria-hidden="true"></canvas><figcaption class="mono">&ldquo;electrician near me&rdquo;<span>Someone searching on Google</span></figcaption></figure></div></section>
-<section class="wrap scr"><div class="svc flip"><div><h2>ChatGPT ads.<br>Be there when they&nbsp;ask.</h2><p>Your ad can show below the answer. We set it up, write it, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="ChatGPT">Ask about ChatGPT ads</a></div>
+<section class="wrap scr"><div class="svc flip"><div><h2 style="--bar:var(--c)">ChatGPT ads.<br>Be there when they&nbsp;ask.</h2><p>Your ad can show below the answer. We set it up, write it, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="ChatGPT">Ask about ChatGPT ads</a></div>
 <figure class="orb"><canvas data-draw="c" id="oc" aria-hidden="true"></canvas><figcaption class="mono">&ldquo;Why is my car making a grinding noise?&rdquo;<span>Someone asking ChatGPT</span></figcaption></figure></div></section>
-<section class="wrap scr"><div class="svc"><div><h2>Microsoft ads.<br>Be there in&nbsp;Copilot.</h2><p>Your ad can show below Copilot answers and in Bing searches. We set it up, write it, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="Microsoft">Ask about Microsoft ads</a></div>
+<section class="wrap scr"><div class="svc"><div><h2 style="--bar:var(--m)">Microsoft ads.<br>Be there in&nbsp;Copilot.</h2><p>Your ad can show below Copilot answers and in Bing searches. We set it up, write it, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="Microsoft">Ask about Microsoft ads</a></div>
 <figure class="orb"><canvas data-draw="m" id="om" aria-hidden="true"></canvas><figcaption class="mono">&ldquo;What does a new furnace cost?&rdquo;<span>Someone asking Copilot</span></figcaption></figure></div></section>
 <div class="pale"><section class="wrap scr"><div class="rep"><h2>You see what came back.</h2><dl class="nums" id="nums"></dl><a class="btn" href="/ads/client/">See a sample report</a><p class="mono" style="margin-top:26px;font-size:15px">Four weeks for a made-up shop.</p></div></section></div>
 <div class="blue"><section class="wrap scr"><div class="deal"><h2 style="font-size:24px;letter-spacing:-.02em">The terms</h2><dl style="margin-top:34px">
@@ -78,7 +79,7 @@ footer{margin-top:0}
 <div><dt>Month to month.</dt><dd>No long contract. We do not promise a number of leads, so you can leave if it is not working.</dd></div></dl></div></section></div>
 <section class="wrap scr" id="contact">
 <div class="talk" data-step="0"><div class="wait" aria-hidden="true"><i class="dot g"></i><i class="dot c"></i><i class="dot m"></i></div><button class="open" type="button" id="open">Get in touch</button><p class="mono alt-way">Or write to <a href="mailto:jake@breakerops.com">jake@breakerops.com</a></p></div>
-<form class="talk ask" data-step="1" novalidate hidden><h2 tabindex="-1">What do you want to run?</h2><div class="opts" id="opts"><button type="button" data-v="Google" style="--k:var(--g)"><i></i>Google</button><button type="button" data-v="ChatGPT" style="--k:var(--c)"><i></i>ChatGPT</button><button type="button" data-v="Microsoft" style="--k:var(--m)"><i></i>Microsoft</button><button type="button" data-v="Not sure yet" style="--k:#fff"><i></i>Not sure</button></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button></div></form>
+<form class="talk ask" data-step="1" novalidate hidden><h2 tabindex="-1">What do you want to run?</h2><div class="opts" id="opts"><button type="button" data-v="Google" style="--bar:var(--g)"><i class="dot g"></i>Google<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="ChatGPT" style="--bar:var(--c)"><i class="dot c"></i>ChatGPT<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="Microsoft" style="--bar:var(--m)"><i class="dot m"></i>Microsoft<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="Not sure yet" style="--bar:var(--none)"><i class="dot n"></i>Not sure<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button></div></form>
 <form class="talk ask" data-step="2" novalidate hidden><p class="about" id="about"></p><h2 tabindex="-1">How should we reach you?</h2><div class="how" id="how"><button type="button" data-v="tel" aria-pressed="false">Phone</button><button type="button" data-v="mail" aria-pressed="false">Email</button></div><div class="slot"><input class="say" id="tel" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="Your number" aria-label="Your phone number" hidden><input class="say" id="mail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="Your email" aria-label="Your email" hidden></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button><button class="back" type="button">Back</button></div></form>
 <form class="talk ask" data-step="3" novalidate hidden><h2><label for="who">And your name?</label></h2><input class="say" id="who" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="send" placeholder="Name"><p class="err" role="alert"></p><div class="go"><button class="btn">Send</button><button class="back" type="button">Back</button></div></form>
 <div class="talk ask" data-step="4" hidden><h2 tabindex="-1" id="got"></h2><p class="lead2" id="got2" style="font-size:21px;margin-top:24px"></p><p class="mono" id="note" style="margin-top:34px;color:var(--warn)"></p></div>
@@ -86,7 +87,7 @@ footer{margin-top:0}
 </main>
 <footer><div class="wrap"><span>BreakerOps</span><a href="/privacy/">Privacy</a><a href="mailto:jake@breakerops.com">jake@breakerops.com</a><span>Not affiliated with Google, OpenAI or Microsoft.</span></div></footer>
 <script src="/ads/sample.js?v=4"></script>
-<script src="/ads/motion.js?v=1"></script>
+<script src="/ads/motion.js?v=2"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4);
@@ -96,7 +97,7 @@ footer{margin-top:0}
  var SEND_TO='',box=$('contact'),at=0,way='',picked=[]; // SEND_TO is empty until the lead function is live
  function step(n,quiet){at=n;box.querySelectorAll('[data-step]').forEach(function(e){var on=+e.dataset.step===n;e.hidden=!on;e.classList.toggle('in',on&&n>0);if(on)e.querySelectorAll('.err').forEach(function(x){x.textContent='';});});
   $('about').textContent=picked.length&&picked[0]!=='Not sure yet'?'About '+picked.join(picked.length>2?', ':' and ')+' ads':'';
-  box.style.setProperty('--k',picked.length===1?{Google:'var(--g)',ChatGPT:'var(--c)',Microsoft:'var(--m)'}[picked[0]]||'#fff':'#fff');
+  box.style.setProperty('--bar',picked.length===1&&{Google:'var(--g)',Microsoft:'var(--m)'}[picked[0]]||'var(--c)');
   var e=box.querySelector('[data-step="'+n+'"]'),t=e.querySelector('.say:not([hidden])')||e.querySelector('h2');if(t)t.focus({preventScroll:true});
   if(!quiet&&n>0)box.scrollIntoView({behavior:'instant'});}
  function mark(){$('opts').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',picked.indexOf(b.dataset.v)>-1);});}
