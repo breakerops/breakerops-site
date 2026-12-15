@@ -1,95 +1,71 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BreakerOps Ads | Google and ChatGPT ads for small businesses</title><meta name="description" content="We run your ads on Google and ChatGPT, show you what you spent and what came back, and write down every change."><link rel="canonical" href="https://www.breakerops.com/ads/">
-<meta name="theme-color" content="#0e1626">
-<meta property="og:title" content="BreakerOps Ads | Google and ChatGPT ads for small businesses"><meta property="og:description" content="We run your ads on Google and ChatGPT, show you what you spent and what came back, and write down every change."><meta property="og:site_name" content="BreakerOps"><meta property="og:type" content="website"><meta property="og:url" content="https://www.breakerops.com/ads/"><meta property="og:image" content="https://www.breakerops.com/assets/img/social-preview-v2.png"><meta name="twitter:card" content="summary_large_image">
+<title>BreakerOps | Google and ChatGPT ads for small businesses</title><meta name="description" content="We run your ads on Google and ChatGPT, show you what you spent and what came back, and write down every change."><link rel="canonical" href="https://www.breakerops.com/ads/">
+<meta name="theme-color" content="#10161f">
+<meta property="og:title" content="BreakerOps | Google and ChatGPT ads for small businesses"><meta property="og:description" content="We run your ads on Google and ChatGPT, show you what you spent and what came back, and write down every change."><meta property="og:site_name" content="BreakerOps"><meta property="og:type" content="website"><meta property="og:url" content="https://www.breakerops.com/ads/"><meta property="og:image" content="https://www.breakerops.com/assets/img/social-preview-v2.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/brand-icon-v2.png" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4" sizes="180x180">
-<link rel="preload" href="/ads/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ads/ads.css?v=2">
+<link rel="preload" href="/ads/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ads/ads.css?v=3">
 <style>
-.hero{border-bottom:0;padding-bottom:64px}
-.hero .in{display:grid;gap:56px;padding-top:44px}
-.hero h1{font-size:clamp(48px,16.6vw,140px);color:var(--blue);line-height:.98}
-.hero h1 span{display:block;white-space:nowrap;width:fit-content;padding-bottom:.1em;margin-bottom:.13em;background:linear-gradient(currentColor,currentColor) 0 100%/100% .075em no-repeat;animation:bar .7s cubic-bezier(.2,.8,.2,1) backwards}
-.hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}
-@keyframes bar{from{background-size:0 .075em}}
-.lead{font-size:20px;line-height:1.5;max-width:27em;margin:26px 0 30px}
-.acts{display:flex;flex-wrap:wrap;gap:16px}
-.orb{margin:0}.orb svg{display:block;width:100%;max-width:500px;height:auto;margin:0 auto;overflow:visible}
-.orb text{fill:#fff;font-family:var(--disp);font-weight:700}
-.orb .ring{fill:none;transform-box:fill-box;transform-origin:center;animation:turn 240s linear infinite}
+/* The first screen is the only thing in view: taller than any phone's toolbar, content placed in the safe part. */
+.first{min-height:100vh;min-height:100lvh;display:flex;flex-direction:column}
+.first .st{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;flex-direction:column;justify-content:center;padding-bottom:84px;width:100%}
+.first h1{font-size:clamp(38px,12.2vw,96px);letter-spacing:-.045em}
+.first h1 span{display:block;white-space:nowrap;width:fit-content;padding-bottom:.17em;margin-bottom:.13em;background:linear-gradient(#fff,#fff) 0 100%/100% .1em no-repeat;animation:bar .7s cubic-bezier(.2,.8,.2,1) backwards}
+.first h1 span:nth-child(2){animation-delay:.12s}.first h1 span:nth-child(3){animation-delay:.24s}
+@keyframes bar{from{background-size:0 .1em}}
+.mono{font-family:var(--mono);font-size:16px;line-height:1.6}
+.first .mono{text-wrap:balance;margin:26px 0 34px;max-width:34em}
+.scr{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:72px;padding-bottom:72px}
+.svc{display:grid;gap:48px;width:100%}
+.svc h2,.con h2{font-size:clamp(42px,11.4vw,76px);border-top:8px solid;padding-top:26px}
+.svc p{font-size:19px;margin-top:22px;max-width:27em}
+.orb{margin:0}.orb svg{display:block;width:100%;max-width:280px;height:auto;margin:0 auto;overflow:visible}
+.orb path{fill:none;transform-box:fill-box;transform-origin:center;animation:turn 240s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
-.orb figcaption{font-size:15px;color:var(--mut);max-width:26em;margin:22px auto 0}
-section{padding:88px 0}
-h2{font-size:clamp(42px,8.4vw,88px)}
-.pale{background:var(--pale);color:var(--navy);border-radius:24px}
-.places{display:grid;gap:64px;margin-top:52px}
-.ad{background:#fff;border:1.5px solid var(--navy);border-radius:9px;box-shadow:5px 5px 0 var(--navy);padding:20px}
-.ad .q{display:flex;align-items:center;gap:10px;border:1.5px solid var(--navy);border-radius:99px;padding:9px 16px;font-size:16px;margin-bottom:20px}
-.ad .ask{width:fit-content;max-width:88%;margin:0 0 14px auto;background:var(--navy);color:#fff;border-radius:18px 18px 4px 18px;padding:10px 15px;font-size:16px}
-.ad .ans{font-size:16px;margin-bottom:18px}
-.unit{border-top:7px solid var(--g);padding-top:12px}.unit.c{border-color:var(--c)}
-.unit small,.ad .ex{font-size:14px;color:var(--mutd);display:block}.unit b{display:block;font:800 22px/1.15 var(--disp);letter-spacing:-.02em;margin:3px 0 4px}
-.places h3{font-size:32px;margin:30px 0 10px}.places p.d{font-size:18px;color:var(--mutd);max-width:30em}
-.say{font-size:20px;color:var(--mut);margin-top:20px;max-width:28em}
-.nums{margin:60px 0 0;display:grid;gap:44px}
-.nums div{width:min(76%,330px)}.nums div:nth-child(2){margin-left:auto}.nums div:nth-child(3){margin-left:8%}
-.nums dd{margin:0;font:400 clamp(84px,24vw,150px)/.9 var(--disp);letter-spacing:-.05em;padding-bottom:16px;border-bottom:8px solid currentColor}
-.nums div{display:flex;flex-direction:column-reverse}.nums dt{font-size:17px;font-weight:600;padding-top:12px}
-.split{display:grid;gap:14px;margin:56px 0 0;font-size:18px}.split p{max-width:34em}
-.ch{list-style:none;margin:72px 0 40px;padding:0}.ch li{padding:22px 0;border-top:1px solid var(--line);display:grid;gap:4px}
-.ch b{font:700 24px/1.2 var(--disp);letter-spacing:-.02em}.ch span{color:var(--mut)}.ch small{font-size:15px;color:var(--mut)}
-.blue{background:var(--blue);color:var(--navy);border-radius:24px}
-.steps{list-style:none;margin:52px 0 0;padding:0;display:grid;gap:40px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto 1fr}.steps li:before{content:counter(s);font:400 76px/.8 var(--disp);letter-spacing:-.05em;grid-row:span 2}
-.steps b{font:800 25px/1.15 var(--disp);letter-spacing:-.02em}.steps span{font-size:18px;margin-top:6px;max-width:24em}
-.terms{margin:52px 0 0}.terms div{padding:0 0 38px}.terms dt{font:800 clamp(34px,6.4vw,68px)/1 var(--disp);letter-spacing:-.035em;color:var(--blue);text-wrap:balance}.terms dd{margin:12px 0 0;font-size:18px;max-width:32em}
-.con{display:grid;gap:40px}.con h2{color:#fff}.con .say a{color:#fff}
-form{display:grid;gap:20px;margin:0;background:var(--blue);color:var(--navy);border-radius:12px;padding:26px 20px;color-scheme:light}
-label,legend{font-size:16px;font-weight:700;display:block;margin-bottom:7px;padding:0}
-input[type=text],textarea{width:100%;font:inherit;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:6px;padding:12px 13px;min-height:52px}
+.orb figcaption{text-align:center;margin-top:30px}.orb figcaption span{display:block;color:var(--mut);font-size:15px}
+.pale{background:var(--pale);color:var(--navy)}.blue{background:var(--blue);color:var(--navy)}
+.rep{width:100%}.rep h2,.deal h2{font-size:clamp(42px,11.4vw,76px)}
+.nums{margin:64px 0 56px;display:grid;gap:44px}
+.nums div{display:flex;flex-direction:column-reverse;width:min(78%,330px)}.nums div:nth-child(2){margin-left:auto}.nums div:nth-child(3){margin-left:9%}
+.nums dd{margin:0;font-weight:400;font-size:clamp(80px,23vw,148px);line-height:.95;letter-spacing:-.06em;padding-bottom:14px;border-bottom:8px solid}
+.nums dt{font-size:17px;font-weight:700;padding-top:12px}
+.pale .btn,.blue .btn{box-shadow:3px 3px 0 var(--navy)}.pale .btn{background:var(--blue)}
+.deal{width:100%}.deal dl{margin:60px 0 0}.deal dt{font-weight:600;font-size:clamp(42px,12.4vw,104px);letter-spacing:-.045em;word-spacing:.07em;line-height:.98}.deal dd{margin:10px 0 34px;font-size:17px;line-height:1.5;max-width:32em}
+.con{display:grid;gap:48px;width:100%}.con>div p{margin-top:22px}
+form{display:grid;gap:20px;margin:0;background:var(--blue);color:var(--navy);border-radius:10px;padding:26px 20px;color-scheme:light}
+label,legend{font-size:16px;font-weight:600;display:block;margin-bottom:7px;padding:0}
+input[type=text],textarea{width:100%;font:inherit;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:5px;padding:12px 13px;min-height:52px}
 textarea{min-height:104px;resize:vertical}::placeholder{color:#5d6a82;opacity:1}
 fieldset{border:0;margin:0;padding:0;min-width:0}.pick{display:flex;flex-wrap:wrap;gap:8px}
-.pick label{margin:0;position:relative;font-weight:600;border:1.5px solid var(--navy);border-radius:6px;min-height:46px;padding:0 16px;display:flex;align-items:center;cursor:pointer}
+.pick label{margin:0;position:relative;border:1.5px solid var(--navy);border-radius:5px;min-height:46px;padding:0 16px;display:flex;align-items:center;cursor:pointer}
 .pick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.pick label:has(:checked){background:var(--navy);color:#fff}.pick label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
-form .btn{background:var(--navy);color:#fff}.done{background:#fff;border-radius:6px;padding:16px;font-size:16px}.done .btn{margin-top:14px;box-shadow:none}
-form :focus-visible{outline-color:var(--navy)}
+form .btn{background:var(--navy);color:#fff}.done{background:#fff;border-radius:5px;padding:16px;font-size:16px}.done .btn{margin-top:14px;box-shadow:none}
+form :focus-visible{outline-color:var(--navy)}footer{margin-top:0}
 @media(min-width:900px){
-.hero .in{grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding-top:56px}.hero h1{font-size:clamp(84px,9.9vw,126px)}.hero{padding-bottom:110px}
-section{padding:130px 0}h2{max-width:11em}
-.places{grid-template-columns:1fr 1fr;gap:72px}.places>div:nth-child(2){margin-top:110px}.ad{padding:28px}
-.nums{grid-template-columns:repeat(3,1fr);gap:40px;align-items:start}.nums div{width:auto}.nums div:nth-child(2){margin:90px 0 0}.nums div:nth-child(3){margin:30px 0 0}.nums dd{font-size:clamp(90px,10vw,130px)}
-.ch li{grid-template-columns:110px 1.3fr 1fr;align-items:baseline;gap:24px}
-.steps{grid-template-columns:1fr 1fr;gap:64px 72px}.steps li{grid-template-columns:96px 1fr}.steps li:before{font-size:120px}
-.terms div{display:grid;grid-template-columns:1.7fr 1fr;gap:40px;align-items:end;padding-bottom:46px}.terms dd{margin:0}
-.con{grid-template-columns:1fr 1.1fr;gap:72px}form{padding:38px}}
+.scr{padding-top:110px;padding-bottom:110px}.orb svg{max-width:440px}
+.first h1{font-size:clamp(68px,7.2vw,104px)}.first .st{padding-left:clamp(20px,7vw,104px)}.first .mono{font-size:17px}
+.svc{grid-template-columns:1fr 1fr;gap:96px;align-items:center}.svc.flip>figure{order:-1}
+.nums{grid-template-columns:repeat(3,1fr);gap:40px;align-items:start;margin:72px 0 96px}.nums div{width:auto}.nums div:nth-child(2){margin:90px 0 0}.nums div:nth-child(3){margin:30px 0 0}.nums dd{font-size:clamp(88px,10vw,130px)}
+.deal dl div{display:grid;grid-template-columns:1.8fr 1fr;gap:40px;align-items:end;margin-bottom:26px}.deal dd{margin:0 0 10px}
+.con{grid-template-columns:1fr 1.1fr;gap:88px;align-items:start}form{padding:38px}}
 </style></head><body>
-<div class="hero grid-bg"><header class="wrap top"><a class="brand" href="/ads/">Breaker<span>Ops</span><i>Ads</i></a><a class="btn alt sm" href="#contact">Contact</a></header>
-<div class="wrap in"><div><h1><span>Know what</span> <span>your ads</span> <span>bring in.</span></h1>
-<p class="lead">We run your ads on Google and ChatGPT. You see what you spent, what came back, and every change we make.</p>
-<div class="acts"><a class="btn" href="#contact">Talk to us</a><a class="btn alt" href="/ads/client/">See a sample report</a></div></div>
-<figure class="orb"><svg viewBox="0 0 430 490" role="img" id="orb"></svg><figcaption>Four weeks for a made-up shop. Every tick is a click someone paid for. The solid circles are the leads that came out of it.</figcaption></figure></div></div>
+<div class="first"><header class="wrap top" style="width:100%"><a class="brand" href="/ads/">BreakerOps</a><a class="nav" href="#contact">Contact</a></header>
+<div class="wrap st"><h1><span>We run your ads</span> <span>on Google</span> <span>and ChatGPT.</span></h1>
+<p class="mono">For small businesses that want to know what their ads bring in.</p>
+<div><a class="btn" href="#contact">Talk to us</a></div></div></div>
 <main>
-<div class="pale"><section class="wrap"><h2>Two places your customers ask for help</h2><div class="places">
-<div><div class="ad"><div class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>panel upgrade near me</div><div class="unit"><small>Sponsored</small><b>Panel upgrades, quoted this week</b>Northline Electric. Call or book online.</div></div>
-<h3>Google carries the results</h3><p class="d">People search when they need someone. We pick the searches worth paying for, block the ones that waste money, and send people to a page that gets them to call.</p></div>
-<div><div class="ad"><p class="ask">My breakers keep tripping. Do I need a new panel?</p><p class="ans">It could be an overloaded circuit, a worn breaker or an older panel. An electrician can check the load first.</p><div class="unit c"><small>Sponsored</small><b>Northline Electric</b>Panel checks and upgrades</div></div>
-<h3>ChatGPT is the test</h3><p class="d">Ads there opened to US businesses in 2026. It is new and still unproven, so we start small, report it separately, and grow it only if it brings leads.</p></div>
-</div></section></div>
-<section class="wrap" id="report"><h2>One report, in plain words</h2><p class="say">Every client gets one page with the answer at the top. This is four weeks for a made-up shop.</p>
-<dl class="nums" id="nums"></dl><div class="split" id="split"></div>
-<ul class="ch" id="lg"></ul><a class="btn" href="/ads/client/">Open the full sample report</a></section>
-<div class="blue"><section class="wrap"><h2>How it works</h2><ol class="steps">
-<li><b>We look first</b><span>Tell us what you do and what you run now. We tell you what we would fix.</span></li>
-<li><b>We set up tracking</b><span>Calls and forms get counted before any ad runs.</span></li>
-<li><b>We run the ads</b><span>We write them, set the budget with you, and cut what does not work.</span></li>
-<li><b>You see it all</b><span>Spend, leads and every change, in your report.</span></li></ol></section></div>
-<section class="wrap" style="padding-bottom:40px"><h2 style="color:#fff">The terms</h2><dl class="terms">
-<div><dt>You own the accounts.</dt><dd>If you leave, your ads and your history stay with you.</dd></div>
-<div><dt>You pay Google and OpenAI directly.</dt><dd>We add no markup to your ad spend.</dd></div>
-<div><dt>One flat monthly fee.</dt><dd>You get the price in writing before we start.</dd></div>
-<div><dt>Month to month.</dt><dd>No long contract. We do not promise a number of leads, so you can leave if it is not working.</dd></div></dl></section>
-<section class="wrap" id="contact" style="padding-bottom:20px"><div class="con"><div><h2>Tell us about your business</h2><p class="say">This writes an email for you to send. Or write to us at <a href="mailto:matt@breakerops.com">matt@breakerops.com</a>.</p></div><form id="f">
+<section class="wrap scr"><div class="svc"><div><h2>Google brings the leads.</h2><p>People search when they need someone. We count every call and form, pay for the searches that bring them, and block the ones that waste money.</p></div>
+<figure class="orb"><svg viewBox="0 0 400 400" aria-hidden="true" id="og"></svg><figcaption class="mono" id="cg"></figcaption></figure></div></section>
+<section class="wrap scr"><div class="svc flip"><div><h2>ChatGPT is the test.</h2><p>Ads there opened to US businesses in 2026. It is new and still unproven, so we start small and grow it only if it brings leads.</p></div>
+<figure class="orb"><svg viewBox="0 0 400 220" aria-hidden="true" id="oc"></svg><figcaption class="mono" id="cc"></figcaption></figure></div></section>
+<div class="pale"><section class="wrap scr"><div class="rep"><h2>You see what came back.</h2><dl class="nums" id="nums"></dl><a class="btn" href="/ads/client/">See a sample report</a><p class="mono" style="margin-top:26px;font-size:15px">Four weeks for a made-up shop.</p></div></section></div>
+<div class="blue"><section class="wrap scr"><div class="deal"><h2 style="font-size:24px;letter-spacing:-.02em">The terms</h2><dl style="margin-top:34px">
+<div><dt>Your accounts,</dt><dd>If you leave, your ads and your history stay with you.</dd></div>
+<div><dt>No markup,</dt><dd>You pay Google and OpenAI directly.</dd></div>
+<div><dt>One flat fee,</dt><dd>You get the monthly price in writing before we start.</dd></div>
+<div><dt>Month to month.</dt><dd>No long contract. We do not promise a number of leads, so you can leave if it is not working.</dd></div></dl></div></section></div>
+<section class="wrap scr" id="contact"><div class="con"><div><h2>Tell us about your business.</h2><p class="mono">This writes an email for you to send. Or write to <a href="mailto:matt@breakerops.com">matt@breakerops.com</a>.</p></div><form id="f">
  <div><label for="nm">Your name</label><input id="nm" type="text" autocomplete="name" required></div>
  <div><label for="bz">Business name</label><input id="bz" type="text" autocomplete="organization" required></div>
  <div><label for="wb">Website, if you have one</label><input id="wb" type="text" inputmode="url" autocomplete="url" autocapitalize="off"></div>
@@ -97,25 +73,22 @@ section{padding:130px 0}h2{max-width:11em}
  <div><label for="nt">What do you want more of?</label><textarea id="nt" placeholder="Panel upgrades, brake jobs, drain cleaning"></textarea></div>
  <button class="btn" type="submit">Write the email</button>
  <div class="done" id="done" role="status" hidden>Your email app should be open with the message ready. Press send there. If nothing opened, copy it and send it to matt@breakerops.com.<br><button class="btn alt sm" type="button" id="cp">Copy the message</button></div>
- </form></div></section></main>
-<footer><div class="wrap"><span>BreakerOps Ads</span><a href="/privacy/">Privacy</a><a href="mailto:matt@breakerops.com">matt@breakerops.com</a><span>Not affiliated with Google or OpenAI.</span></div></footer>
+ </form></div></section>
+</main>
+<footer><div class="wrap"><span>BreakerOps</span><a href="/privacy/">Privacy</a><a href="mailto:matt@breakerops.com">matt@breakerops.com</a><span>Not affiliated with Google or OpenAI.</span></div></footer>
 <script src="/ads/sample.js"></script>
 <script>
 (function(){
- var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4);
- var g=totals(c,'g',4,8),t=totals(c,'c',4,8);
- $('nums').innerHTML=[['Spent on ads',usd(a.spend)],['Leads, from calls and forms',a.leads],['For each lead, down from '+usd(p.cpl),usd(a.cpl)]].map(function(x){return '<div><dt>'+x[0]+'</dt><dd class="num">'+x[1]+'</dd></div>';}).join('');
- $('split').innerHTML=[['g','Google',g],['c','ChatGPT',t]].map(function(x){return '<p><i class="dot '+x[0]+'"></i><b>'+x[1]+'</b> brought '+x[2].leads+' leads at '+usd(x[2].cpl)+' each, from '+usd(x[2].spend)+'.</p>';}).join('');
- $('lg').innerHTML=c.log.slice(0,3).map(function(l){return '<li><small>'+l[0]+'</small><b>'+l[2]+'</b><span>'+l[3]+'</span></li>';}).join('');
- // Circle areas match the counts: ring = clicks, solid circle = leads. One tick per click.
- var k=11,R=function(n){return k*Math.sqrt(n);},G=R(g.clicks),gl=R(g.leads),C=R(t.clicks),cl=R(t.leads),gx=G+10,gy=G+10,cx=gx+(G+C+18)*.55,cy=gy+(G+C+18)*.835;
- function ring(x,y,r,n,col){var d='';for(var i=0;i<n;i++){var a=i/n*2*Math.PI,u=Math.cos(a),v=Math.sin(a);d+='M'+(x+u*r).toFixed(1)+' '+(y+v*r).toFixed(1)+'L'+(x+u*(r-15)).toFixed(1)+' '+(y+v*(r-15)).toFixed(1);}return '<path class="ring" d="'+d+'" stroke="'+col+'" stroke-width="'+(n>100?1.9:4)+'"/>';}
- function txt(x,y,s,v,an){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="'+(an||'middle')+'">'+v+'</text>';}
- var lx=gx-G+gl+26,dx=cx-C+cl+22;
- $('orb').setAttribute('aria-label','Google: '+g.clicks+' clicks, '+g.leads+' leads. ChatGPT: '+t.clicks+' clicks, '+t.leads+' leads.');
- $('orb').innerHTML=ring(gx,gy,G,g.clicks,'#a9c0ff')+ring(cx,cy,C,t.clicks,'#dd7430')+'<circle cx="'+lx+'" cy="'+gy+'" r="'+gl+'" fill="#5f90f5"/><circle cx="'+dx+'" cy="'+(cy+16)+'" r="'+cl+'" fill="#dd7430"/>'+
-  '<g>'+txt(lx,gy+9,34,g.leads)+txt(lx,gy+28,15,'leads')+'</g>'+txt(lx+gl+18,gy-8,24,'Google','start')+txt(lx+gl+18,gy+18,18,g.clicks+' clicks','start')+
-  txt(cx,cy-22,18,'ChatGPT')+txt(cx,cy-3,14,t.clicks+' clicks')+txt(dx+cl+7,cy+21,14,t.leads+' leads','start');
+ var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4),g=totals(c,'g',4,8),t=totals(c,'c',4,8);
+ $('nums').innerHTML=[['Spent on ads',usd(a.spend)],['Leads, from calls and forms',a.leads],['For each lead, down from '+usd(p.cpl),usd(a.cpl)]].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join('');
+ // One tick per click. Both drawings share a scale, and circle areas match the counts.
+ var k=190/Math.sqrt(g.clicks);
+ function orb(id,cap,y,d,col,note){var n=d.clicks,r=k*Math.sqrt(n),l=k*Math.sqrt(d.leads),s='';
+  for(var i=0;i<n;i++){var w=i/n*2*Math.PI,u=Math.cos(w),v=Math.sin(w);s+='M'+(200+u*r).toFixed(1)+' '+(y+v*r).toFixed(1)+'L'+(200+u*(r-16)).toFixed(1)+' '+(y+v*(r-16)).toFixed(1);}
+  $(id).innerHTML='<path d="'+s+'" stroke="#fff" stroke-width="1.7"/><circle cx="200" cy="'+y+'" r="'+l+'" fill="'+col+'"/>';
+  $(cap).innerHTML=n+' clicks, '+d.leads+' leads<span>'+note+'</span>';}
+ orb('og','cg',200,g,'#5f90f5','Made-up shop. Each tick is a click. The solid circle is leads.');
+ orb('oc','cc',110,t,'#dd7430','Same shop, same scale, same four weeks.');
  var msg='';
  $('f').onsubmit=function(e){e.preventDefault();
   var v=function(i){return $(i).value.trim();};
