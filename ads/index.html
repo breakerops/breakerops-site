@@ -44,6 +44,9 @@
 .opts button[aria-pressed=true]{border-color:var(--k,#fff)}.opts button[aria-pressed=true] i{background:var(--k,#fff);box-shadow:0 0 0 7px #ffffff26}
 .say{display:block;width:100%;margin:40px 0 0;border:0;border-bottom:8px solid #fff;border-radius:0;background:none;color:#fff;font:600 clamp(26px,7.4vw,44px)/1.2 var(--disp);letter-spacing:-.025em;padding:0 0 14px;outline:none;caret-color:#fff}
 .say::placeholder{color:#7d868d;opacity:1}.say:focus{border-color:var(--k,#fff)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:460px}
+.how button{min-height:68px;border:3px solid #fff;border-radius:6px;background:none;color:#fff;font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:-.02em;cursor:pointer}.how button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.slot{min-height:116px;padding-top:32px}.slot .say{margin:0;animation:grow .35s cubic-bezier(.2,.8,.2,1)}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .err{min-height:30px;margin:12px 0 18px;font-size:17px;color:var(--warn)}
 .go{display:flex;align-items:center;gap:26px}.back{border:0;background:none;color:var(--mut);font-family:inherit;font-weight:600;font-size:18px;min-height:54px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .about{font-size:17px;color:var(--mut);margin-bottom:18px}
@@ -76,7 +79,7 @@ footer{margin-top:0}
 <section class="wrap scr" id="contact">
 <div class="talk" data-step="0"><div class="wait" aria-hidden="true"><i class="dot g"></i><i class="dot c"></i><i class="dot m"></i></div><button class="open" type="button" id="open">Get in touch</button><p class="mono alt-way">Or write to <a href="mailto:jake@breakerops.com">jake@breakerops.com</a></p></div>
 <form class="talk ask" data-step="1" novalidate hidden><h2 tabindex="-1">What do you want to run?</h2><div class="opts" id="opts"><button type="button" data-v="Google" style="--k:var(--g)"><i></i>Google</button><button type="button" data-v="ChatGPT" style="--k:var(--c)"><i></i>ChatGPT</button><button type="button" data-v="Microsoft" style="--k:var(--m)"><i></i>Microsoft</button><button type="button" data-v="Not sure yet" style="--k:#fff"><i></i>Not sure</button></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button></div></form>
-<form class="talk ask" data-step="2" novalidate hidden><p class="about" id="about"></p><h2><label for="reach">Where should we reach you?</label></h2><input class="say" id="reach" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="Phone or email"><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button><button class="back" type="button">Back</button></div></form>
+<form class="talk ask" data-step="2" novalidate hidden><p class="about" id="about"></p><h2 tabindex="-1">How should we reach you?</h2><div class="how" id="how"><button type="button" data-v="tel" aria-pressed="false">Phone</button><button type="button" data-v="mail" aria-pressed="false">Email</button></div><div class="slot"><input class="say" id="tel" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="Your number" aria-label="Your phone number" hidden><input class="say" id="mail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="Your email" aria-label="Your email" hidden></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button><button class="back" type="button">Back</button></div></form>
 <form class="talk ask" data-step="3" novalidate hidden><h2><label for="who">And your name?</label></h2><input class="say" id="who" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="send" placeholder="Name"><p class="err" role="alert"></p><div class="go"><button class="btn">Send</button><button class="back" type="button">Back</button></div></form>
 <div class="talk ask" data-step="4" hidden><h2 tabindex="-1" id="got"></h2><p class="lead2" id="got2" style="font-size:21px;margin-top:24px"></p><p class="mono" id="note" style="margin-top:34px;color:var(--warn)"></p></div>
 </section>
@@ -90,24 +93,29 @@ footer{margin-top:0}
  $('nums').innerHTML=[['Spent on ads',usd(a.spend)],['Leads, from calls and forms',a.leads],['For each lead, down from '+usd(p.cpl),usd(a.cpl)]].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join('');
  MOTION.start();
 // Contact: one question at a time.
- var SEND_TO='',box=$('contact'),at=0,picked=[]; // SEND_TO is empty until the lead function is live
+ var SEND_TO='',box=$('contact'),at=0,way='',picked=[]; // SEND_TO is empty until the lead function is live
  function step(n,quiet){at=n;box.querySelectorAll('[data-step]').forEach(function(e){var on=+e.dataset.step===n;e.hidden=!on;e.classList.toggle('in',on&&n>0);if(on)e.querySelectorAll('.err').forEach(function(x){x.textContent='';});});
   $('about').textContent=picked.length&&picked[0]!=='Not sure yet'?'About '+picked.join(picked.length>2?', ':' and ')+' ads':'';
   box.style.setProperty('--k',picked.length===1?{Google:'var(--g)',ChatGPT:'var(--c)',Microsoft:'var(--m)'}[picked[0]]||'#fff':'#fff');
-  var e=box.querySelector('[data-step="'+n+'"]'),t=e.querySelector('.say')||e.querySelector('h2');if(t)t.focus({preventScroll:true});
+  var e=box.querySelector('[data-step="'+n+'"]'),t=e.querySelector('.say:not([hidden])')||e.querySelector('h2');if(t)t.focus({preventScroll:true});
   if(!quiet&&n>0)box.scrollIntoView({behavior:'instant'});}
  function mark(){$('opts').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',picked.indexOf(b.dataset.v)>-1);});}
  box.addEventListener('input',function(){fail('');});
  function fail(m){box.querySelector('[data-step="'+at+'"] .err').textContent=m;}
  $('opts').onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.v,i=picked.indexOf(v),none='Not sure yet';
   if(i>-1)picked.splice(i,1);else if(v===none)picked=[none];else{picked=picked.filter(function(x){return x!==none;});picked.push(v);picked=['Google','ChatGPT','Microsoft'].filter(function(x){return picked.indexOf(x)>-1;});}mark();fail('');};
+ $('how').onclick=function(e){var b=e.target.closest('button');if(!b)return;way=b.dataset.v;
+  this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+  $('tel').hidden=way!=='tel';$('mail').hidden=way!=='mail';fail('');$(way).focus({preventScroll:true});};
  $('open').onclick=function(){step(1);};
  document.querySelectorAll('a[href="#contact"]').forEach(function(l){l.onclick=function(e){e.preventDefault();if(at===4){box.scrollIntoView({behavior:'instant'});return;}if(l.dataset.pick){picked=[l.dataset.pick];mark();step(2);}else step(at||1);};});
  box.querySelectorAll('.back').forEach(function(b){b.onclick=function(){step(at-1);};});
  box.addEventListener('submit',function(e){e.preventDefault();
-  var r=$('reach').value.trim(),w=$('who').value.trim();
+  var r=way?$(way).value.trim():'',w=$('who').value.trim();
   if(at===1)return picked.length?step(2):fail('Pick at least one.');
-  if(at===2){var d=r.replace(/\D/g,'');return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r)||(/^[\d\s()+.-]+$/.test(r)&&d.length>=10&&d.length<=15)?step(3):fail('Enter a full phone number or email.');}
+  if(at===2){if(!way)return fail('Pick phone or email.');var d=r.replace(/\D/g,'');
+   if(way==='tel')return /^[\d\s()+.-]+$/.test(r)&&d.length>=10&&d.length<=15?step(3):fail('Enter a full phone number.');
+   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r)?step(3):fail('Enter a full email address.');}
   if(!w)return fail('Enter your name.');
   $('got').textContent='Got it, '+w.split(/\s+/)[0]+'.';$('got2').textContent="We'll be in touch at "+r+' by tomorrow.';
   if(!SEND_TO)$('note').textContent='Preview only. Nothing was sent.';
