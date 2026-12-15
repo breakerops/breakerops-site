@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample ad report | BreakerOps Ads</title><meta name="description" content="A sample of the report every BreakerOps Ads client sees. Made-up business, made-up numbers."><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e131b" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Sample ad report | BreakerOps Ads"><meta property="og:description" content="A sample of the report every BreakerOps Ads client sees. Made-up business, made-up numbers."><meta property="og:site_name" content="BreakerOps"><meta property="og:type" content="website"><meta property="og:url" content="https://www.breakerops.com/ads/client/"><meta property="og:image" content="https://www.breakerops.com/assets/img/social-preview-v2.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/brand-icon-v2.png" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4" sizes="180x180">
+<link rel="stylesheet" href="/ads/ads.css">
+<style>
+main{padding-top:16px}h1{font-size:clamp(28px,5vw,40px);font-weight:800}
+.say{font-size:clamp(21px,3.2vw,27px);line-height:1.35;font-weight:600;letter-spacing:-.015em;margin:14px 0 24px;max-width:30em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.k{display:grid;grid-template-columns:1fr 1fr;padding:4px 20px}
+.k>div{padding:16px 0}.k>div:nth-child(n+3){border-top:1px solid var(--line)}
+.k b{display:block;font-size:30px;line-height:1.15;letter-spacing:-.02em}.k span{font-size:15px;color:var(--mut)}.k small{display:block;font-size:14px;color:var(--mut);margin-top:3px}
+.grid{display:grid;gap:16px;margin-top:16px}.grid>*{min-width:0}
+h2{font-size:21px;margin-bottom:14px}
+.lgd{display:flex;gap:18px;font-size:15px;color:var(--mut);margin-bottom:14px}
+.bars{display:flex;gap:6px;height:190px;border-bottom:1px solid var(--line);position:relative}
+.bars button{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;color:var(--ink);font-family:inherit;font-weight:600;font-size:14px;line-height:1}
+.bars button i{display:block;width:100%;max-width:24px}.bars i.g{background:var(--g)}.bars i.c{background:var(--c);margin-bottom:2px}.bars i:first-of-type{border-radius:4px 4px 0 0}
+.bars button span{margin-bottom:6px}.bars button:hover,.bars button[aria-pressed=true]{background:var(--soft)}
+.x{display:flex;gap:6px;font-size:13px;color:var(--mut);margin-top:6px}.x span{flex:1;text-align:center;line-height:1.2}
+.det{min-height:48px;margin-top:14px;font-size:15px;color:var(--mut)}
+details{margin-top:10px;font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--acc)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px 6px;border-top:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.log{list-style:none;margin:0;padding:0}.log li{padding:14px 0;border-top:1px solid var(--line)}.log li:first-child{border-top:0;padding-top:0}.log small{display:block;font-size:14px;color:var(--mut)}.log p{color:var(--mut);font-size:16px}
+.foot{margin-top:20px}
+@media(min-width:860px){.k{grid-template-columns:repeat(4,1fr)}.k>div{padding:18px 20px}.k>div:first-child{padding-left:0}.k>div:nth-child(n+3){border-top:0}.k>div+div{border-left:1px solid var(--line)}.grid{grid-template-columns:1.15fr 1fr;align-items:start}}
+</style></head><body>
+<div class="sample"><div class="wrap">Sample report. The business and the numbers are made up.</div></div>
+<header class="wrap top"><a class="brand" href="/ads/">Breaker<span>Ops</span><i>Ads</i></a><a class="btn sm" id="nav" href="/ads/#contact">Contact</a></header>
+<main class="wrap"><h1 id="nm"></h1><p class="say" id="say" aria-live="polite"></p>
+<div class="ctl"><div class="seg" id="ch" role="group" aria-label="Where the ads ran"><button data-v="all">All</button><button data-v="g">Google</button><button data-v="c">ChatGPT</button></div>
+<div class="seg" id="pd" role="group" aria-label="Time period"><button data-v="4">4 weeks</button><button data-v="8">8 weeks</button></div></div>
+<div class="card k num" id="k"></div>
+<div class="grid"><div class="card"><h2>Leads each week</h2><div class="lgd" id="lgd"></div><div class="bars num" id="bars"></div><div class="x" id="x"></div><p class="det" id="det" aria-live="polite"></p>
+<details><summary>See the weekly numbers</summary><div class="tw"><table class="num"><thead><tr><th>Week ending</th><th>Spent</th><th>Clicks</th><th>Calls</th><th>Forms</th></tr></thead><tbody id="tb"></tbody></table></div></details></div>
+<div class="card"><h2>What we changed, and why</h2><ul class="log" id="log"></ul></div></div>
+<p class="mut small foot">A lead is a call or a form that came from an ad. Cost per lead is ad spend divided by leads. It does not include our fee.</p>
+</main>
+<footer><div class="wrap"><span>BreakerOps Ads</span><a href="/privacy/">Privacy</a><a href="mailto:matt@breakerops.com">matt@breakerops.com</a></div></footer>
+<script src="/ads/sample.js"></script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i);},q=new URLSearchParams(location.search);
+ var c=CLIENTS.find(function(x){return x.id===q.get('c');})||CLIENTS[0],ch='all',n=4,sel=null,N={g:'Google',c:'ChatGPT'};
+ $('nm').textContent=c.name;
+ if(q.get('from')==='all'){$('nav').textContent='All clients';$('nav').href='/ads/clients/';}
+ var s1=function(x,w){return x+' '+w+(x===1?'':'s');};
+ function diff(a,b,money){if(n===8||a==null||b==null)return '';var d=Math.round(a)-Math.round(b);return '<small>'+(d===0?'Same as':(money?usd(Math.abs(d)):Math.abs(d))+(d>0?' more than':' less than'))+' the 4 weeks before</small>';}
+ function draw(){
+  var from=8-n,t=totals(c,ch,from,8),p=totals(c,ch,0,4),on=ch==='all'?['g','c']:[ch];
+  document.querySelectorAll('#ch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===ch);});
+  document.querySelectorAll('#pd button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.v===n);});
+  var where=ch==='all'?'':' on '+N[ch];
+  var say=t.spend===0?'No ads ran'+where+' in the last '+n+' weeks.':'You spent '+usd(t.spend)+where+' and got '+s1(t.leads,'lead')+'.';
+  if(t.leads){say+=' That is '+usd(t.cpl)+' each';if(n===4&&p.cpl!=null&&Math.round(p.cpl)!==Math.round(t.cpl))say+=', '+(t.cpl<p.cpl?'down':'up')+' from '+usd(p.cpl)+' the 4 weeks before';say+='.';}
+  $('say').textContent=say;
+  $('k').innerHTML='<div><span>Spent</span><b>'+usd(t.spend)+'</b>'+diff(t.spend,p.spend,1)+'</div><div><span>Clicks</span><b>'+t.clicks+'</b>'+diff(t.clicks,p.clicks)+'</div><div><span>Leads</span><b>'+t.leads+'</b><small>'+s1(t.calls,'call')+', '+s1(t.forms,'form')+'</small></div><div><span>Cost per lead</span><b>'+usd(t.cpl)+'</b>'+diff(t.cpl,p.cpl,1)+'</div>';
+  $('lgd').innerHTML=on.map(function(k){return '<span><i class="dot '+k+'"></i>'+N[k]+'</span>';}).join('');
+  var L=function(k,i){return c[k].calls[i]+c[k].forms[i];},max=1,i;
+  for(i=0;i<8;i++)max=Math.max(max,L('g',i)+L('c',i));
+  var h='',x='',tb='';
+  for(i=from;i<8;i++){var w=totals(c,ch,i,i+1);
+   h+='<button data-i="'+i+'" aria-pressed="'+(sel===i)+'" aria-label="Week ending '+WEEKS[i]+', '+s1(w.leads,'lead')+'"><span>'+w.leads+'</span>'+on.slice().reverse().map(function(k){var v=L(k,i);return v?'<i class="'+k+'" style="height:'+(v/max*150)+'px"></i>':'';}).join('')+'</button>';
+   x+='<span>'+WEEKS[i]+'</span>';
+   tb='<tr><td>'+WEEKS[i]+'</td><td>'+usd(w.spend)+'</td><td>'+w.clicks+'</td><td>'+w.calls+'</td><td>'+w.forms+'</td></tr>'+tb;}
+  $('bars').innerHTML=h;$('x').innerHTML=x;$('tb').innerHTML=tb;det();
+  var lg=c.log.filter(function(l){return ch==='all'||l[1]===ch;});
+  $('log').innerHTML=lg.length?lg.map(function(l){return '<li><small><i class="dot '+l[1]+'"></i>'+l[0]+', '+N[l[1]]+'</small>'+l[2]+'<p>'+l[3]+'</p></li>';}).join(''):'<li class="mut">No changes here yet.</li>';
+ }
+ function det(i){if(i==null)i=sel;
+  if(i==null){$('det').textContent='Pick a week to see its details.';return;}
+  var w=totals(c,ch,i,i+1);$('det').textContent='Week ending '+WEEKS[i]+': '+usd(w.spend)+' spent, '+s1(w.clicks,'click')+', '+s1(w.calls,'call')+', '+s1(w.forms,'form')+(ch==='all'?'. Google '+(c.g.calls[i]+c.g.forms[i])+', ChatGPT '+(c.c.calls[i]+c.c.forms[i])+'.':'.');}
+ $('ch').onclick=function(e){if(e.target.dataset.v){ch=e.target.dataset.v;draw();}};
+ $('pd').onclick=function(e){if(e.target.dataset.v){n=+e.target.dataset.v;sel=null;draw();}};
+ $('bars').onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;sel=sel===i?null:i;[].forEach.call(this.children,function(o){o.setAttribute('aria-pressed',+o.dataset.i===sel);});det();};
+ $('bars').onmouseover=function(e){var b=e.target.closest('button');if(b)det(+b.dataset.i);};
+ $('bars').onmouseleave=function(){det();};
+ draw();
+})();
+</script></body></html>
