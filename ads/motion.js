@@ -11,7 +11,7 @@ var MOTION=(function(){
  // Google: a lens passes over many searches, picks the ones worth paying for, and they add up.
  var marks=[],picks=[[2,1],[6,2],[10,1],[9,5],[5,6],[1,5],[3,10],[7,9],[11,10]];
  for(var r=0;r<13;r++)for(var q=0;q<13;q++)marks.push({x:32+q*28,y:32+r*28,p:picks.some(function(k){return k[0]===q&&k[1]===r;}),d:Math.hypot(q-6,r-6)/8.5});
- function lens(u){return [200+150*Math.sin(u*Math.PI*3-Math.PI/2),40+320*u];}
+ function lens(u){return [196+142*Math.sin(u*Math.PI*3-Math.PI/2),50+286*u];}
  marks.forEach(function(m){if(!m.p)return;var b=1e9;for(var u=0;u<=1;u+=.005){var l=lens(u),d=Math.hypot(l[0]-m.x,l[1]-m.y);if(d<b){b=d;m.u=u;}}});
  function google(c,t){
   var L=8.4,first=t<L,s=t%L,u=io(seg(s,.9,5.1))*.35+seg(s,.9,5.1)*.65,l=lens(u),la=seg(s,.7,1)*(1-seg(s,5,5.3)),g=io(seg(s,5.2,6.3)),end=seg(s,7.6,8.3);
