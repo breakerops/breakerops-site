@@ -18,9 +18,9 @@
 .first .mono{text-wrap:balance;margin:26px 0 34px;max-width:34em}
 .scr{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:72px;padding-bottom:72px}
 .svc{display:grid;gap:48px;width:100%}
-.svc h2,.con h2{font-size:clamp(42px,11.4vw,76px);border-top:8px solid;padding-top:26px}
-.svc p{font-size:19px;margin-top:22px;max-width:27em}
-.orb{margin:0}.orb svg{display:block;width:100%;max-width:280px;height:auto;margin:0 auto;overflow:visible}
+.svc h2,.con h2{font-size:clamp(36px,10.2vw,68px);border-top:8px solid;padding-top:26px}
+.svc .btn{margin-top:28px}.svc p{font-size:19px;margin-top:22px;max-width:27em}
+.orb{margin:0}.orb svg{display:block;width:100%;max-width:240px;height:auto;margin:0 auto;overflow:visible}
 .orb path{fill:none;transform-box:fill-box;transform-origin:center;animation:turn 240s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
 .orb figcaption{text-align:center;margin-top:30px}.orb figcaption span{display:block;color:var(--mut);font-size:15px}
@@ -52,13 +52,13 @@ form :focus-visible{outline-color:var(--navy)}footer{margin-top:0}
 </style></head><body>
 <div class="first"><header class="wrap top" style="width:100%"><a class="brand" href="/ads/">BreakerOps</a><a class="nav" href="#contact">Contact</a></header>
 <div class="wrap st"><h1><span>We run your ads</span> <span>on Google</span> <span>and ChatGPT.</span></h1>
-<p class="mono">For small businesses that want to know what their ads bring in.</p>
+<p class="mono">For small businesses. Choose one, or run both.</p>
 <div><a class="btn" href="#contact">Talk to us</a></div></div></div>
 <main>
-<section class="wrap scr"><div class="svc"><div><h2>Google brings the leads.</h2><p>People search when they need someone. We count every call and form, pay for the searches that bring them, and block the ones that waste money.</p></div>
-<figure class="orb"><svg viewBox="0 0 400 400" aria-hidden="true" id="og"></svg><figcaption class="mono" id="cg"></figcaption></figure></div></section>
-<section class="wrap scr"><div class="svc flip"><div><h2>ChatGPT is the test.</h2><p>Ads there opened to US businesses in 2026. It is new and still unproven, so we start small and grow it only if it brings leads.</p></div>
-<figure class="orb"><svg viewBox="0 0 400 220" aria-hidden="true" id="oc"></svg><figcaption class="mono" id="cc"></figcaption></figure></div></section>
+<section class="wrap scr"><div class="svc"><div><h2>Google ads.<br>Be there when they search.</h2><p>We set up your ads, write them, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="Google">Ask about Google ads</a></div>
+<figure class="orb"><svg viewBox="0 0 400 400" aria-hidden="true" id="og"></svg><figcaption class="mono">&ldquo;electrician near me&rdquo;<span>Someone searching on Google</span></figcaption></figure></div></section>
+<section class="wrap scr"><div class="svc flip"><div><h2>ChatGPT ads.<br>Be there when they ask.</h2><p>Your ad shows below the answer. We set it up, write it, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="ChatGPT">Ask about ChatGPT ads</a></div>
+<figure class="orb"><svg viewBox="0 0 400 400" aria-hidden="true" id="oc"></svg><figcaption class="mono">&ldquo;Why do my breakers keep tripping?&rdquo;<span>Someone asking ChatGPT</span></figcaption></figure></div></section>
 <div class="pale"><section class="wrap scr"><div class="rep"><h2>You see what came back.</h2><dl class="nums" id="nums"></dl><a class="btn" href="/ads/client/">See a sample report</a><p class="mono" style="margin-top:26px;font-size:15px">Four weeks for a made-up shop.</p></div></section></div>
 <div class="blue"><section class="wrap scr"><div class="deal"><h2 style="font-size:24px;letter-spacing:-.02em">The terms</h2><dl style="margin-top:34px">
 <div><dt>Your accounts,</dt><dd>If you leave, your ads and your history stay with you.</dd></div>
@@ -69,26 +69,25 @@ form :focus-visible{outline-color:var(--navy)}footer{margin-top:0}
  <div><label for="nm">Your name</label><input id="nm" type="text" autocomplete="name" required></div>
  <div><label for="bz">Business name</label><input id="bz" type="text" autocomplete="organization" required></div>
  <div><label for="wb">Website, if you have one</label><input id="wb" type="text" inputmode="url" autocomplete="url" autocapitalize="off"></div>
- <fieldset><legend>Where do you want ads?</legend><div class="pick"><label><input type="radio" name="w" value="Google and ChatGPT" checked>Both</label><label><input type="radio" name="w" value="Google">Google</label><label><input type="radio" name="w" value="ChatGPT">ChatGPT</label><label><input type="radio" name="w" value="Not sure yet">Not sure</label></div></fieldset>
+ <fieldset><legend>Where do you want ads?</legend><div class="pick"><label><input type="radio" name="w" value="Google" required>Google</label><label><input type="radio" name="w" value="ChatGPT" required>ChatGPT</label><label><input type="radio" name="w" value="Google and ChatGPT" required>Both</label><label><input type="radio" name="w" value="Not sure yet" required>Not sure</label></div></fieldset>
  <div><label for="nt">What do you want more of?</label><textarea id="nt" placeholder="Panel upgrades, brake jobs, drain cleaning"></textarea></div>
  <button class="btn" type="submit">Write the email</button>
  <div class="done" id="done" role="status" hidden>Your email app should be open with the message ready. Press send there. If nothing opened, copy it and send it to matt@breakerops.com.<br><button class="btn alt sm" type="button" id="cp">Copy the message</button></div>
  </form></div></section>
 </main>
 <footer><div class="wrap"><span>BreakerOps</span><a href="/privacy/">Privacy</a><a href="mailto:matt@breakerops.com">matt@breakerops.com</a><span>Not affiliated with Google or OpenAI.</span></div></footer>
-<script src="/ads/sample.js"></script>
+<script src="/ads/sample.js?v=2"></script>
 <script>
 (function(){
- var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4),g=totals(c,'g',4,8),t=totals(c,'c',4,8);
+ var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4);
  $('nums').innerHTML=[['Spent on ads',usd(a.spend)],['Leads, from calls and forms',a.leads],['For each lead, down from '+usd(p.cpl),usd(a.cpl)]].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join('');
- // One tick per click. Both drawings share a scale, and circle areas match the counts.
- var k=190/Math.sqrt(g.clicks);
- function orb(id,cap,y,d,col,note){var n=d.clicks,r=k*Math.sqrt(n),l=k*Math.sqrt(d.leads),s='';
-  for(var i=0;i<n;i++){var w=i/n*2*Math.PI,u=Math.cos(w),v=Math.sin(w);s+='M'+(200+u*r).toFixed(1)+' '+(y+v*r).toFixed(1)+'L'+(200+u*(r-16)).toFixed(1)+' '+(y+v*(r-16)).toFixed(1);}
-  $(id).innerHTML='<path d="'+s+'" stroke="#fff" stroke-width="1.7"/><circle cx="200" cy="'+y+'" r="'+l+'" fill="'+col+'"/>';
-  $(cap).innerHTML=n+' clicks, '+d.leads+' leads<span>'+note+'</span>';}
- orb('og','cg',200,g,'#5f90f5','Made-up shop. Each tick is a click. The solid circle is leads.');
- orb('oc','cc',110,t,'#dd7430','Same shop, same scale, same four weeks.');
+ // Two drawings, same size and weight: a ring of ticks, and a set of turning circles.
+ var T='',O='',i,w;
+ for(i=0;i<160;i++){w=i/160*2*Math.PI;T+='M'+(200+190*Math.cos(w)).toFixed(1)+' '+(200+190*Math.sin(w)).toFixed(1)+'L'+(200+168*Math.cos(w)).toFixed(1)+' '+(200+168*Math.sin(w)).toFixed(1);}
+ for(i=0;i<12;i++){w=i/12*2*Math.PI;var x=200+60*Math.cos(w),y=200+60*Math.sin(w);O+='M'+(x-130).toFixed(1)+' '+y.toFixed(1)+'a130 130 0 1 0 260 0a130 130 0 1 0 -260 0';}
+ $('og').innerHTML='<path d="'+T+'" stroke="#fff" stroke-width="1.8"/><circle cx="200" cy="200" r="52" fill="#5f90f5"/>';
+ $('oc').innerHTML='<path d="'+O+'" stroke="#fff" stroke-width="1.5"/><circle cx="200" cy="200" r="52" fill="#dd7430"/>';
+ document.querySelectorAll('[data-pick]').forEach(function(l){l.onclick=function(){document.querySelector('[name=w][value="'+l.dataset.pick+'"]').checked=true;};});
  var msg='';
  $('f').onsubmit=function(e){e.preventDefault();
   var v=function(i){return $(i).value.trim();};
