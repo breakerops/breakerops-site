@@ -1,6 +1,6 @@
 // Made-up sample data. This repo is public: never put a real client's numbers here.
 var WEEKS=['Oct 25','Nov 1','Nov 8','Nov 15','Nov 22','Nov 29','Dec 6','Dec 13'];
-var NAMES={g:'Google',c:'ChatGPT',m:'Microsoft'};
+var NAMES={g:'Google',c:'ChatGPT',m:'Copilot + Bing'};
 var CLIENTS=[
 {id:'cedar',name:'Cedar Auto Repair',trade:'Auto shop',
  g:{spend:[200,205,200,195,195,195,190,200],clicks:[31,33,30,32,33,35,34,37],calls:[1,2,1,2,2,1,3,2],forms:[1,0,1,0,1,1,0,2]},
