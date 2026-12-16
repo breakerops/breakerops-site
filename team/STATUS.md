@@ -67,6 +67,8 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Tue Dec 15, 5:20 PM CT: site changed today, Matt did not.** #42 to #45 merged on Jake's gos (quoted in each PR; not checked by Oscar before merge). www.breakerops.com now goes to /ads/, and the old electrician homepage lives at /matt/. `chat-send.ts` on `main` is still sha256 `8c45b501...6f78`. Side effect: #13 (signup verification, open since Nov 6) now conflicts in `index.html`. If Jake still wants it, its homepage change has to move to `matt/index.html` first. Do not resolve it by restoring the old `index.html`, that would undo the redirect.
 
+**Wed Dec 16, 5:20 PM CT: the ads contact form is live (#46, merged Tue Dec 15, 9:52 PM CT).** /ads/ now has a Submit button. It saves the lead to `ad_leads` through the `ad-lead` function, then emails jake@breakerops.com. Per the PR, Jake approved it, the table and function are live, and he got the test email. Not checked by Oscar; the PR says Jake was told before his go. Claude re-checked today: the live /ads/ page matches `main` (sha256 `3bbbf0a5...bc35`), and `chat-send.ts` on `main` is unchanged at `8c45b501...6f78`. The live function and table were not re-read. Small leftover: `backend/ads/ad-leads.sql` still says "NOT APPLIED until Jake says go", which is out of date.
+
 **Next, in order (none started, each needs Jake to pick it):**
 1. Follow-up: reply says "noted" when only a note was saved (T15 nit). Prompt change plus one re-run.
 2. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`. Live SQL and function changes, so Jake's go per step.
