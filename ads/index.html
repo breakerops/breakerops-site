@@ -81,8 +81,8 @@ footer{margin-top:0}
 <div class="talk" data-step="0"><div class="wait" aria-hidden="true"><i class="dot g"></i><i class="dot c"></i><i class="dot m"></i></div><button class="open" type="button" id="open">Get in touch</button><p class="mono alt-way">Or write to <a href="mailto:jake@breakerops.com">jake@breakerops.com</a></p></div>
 <form class="talk ask" data-step="1" novalidate hidden><h2 tabindex="-1">What do you want to run?</h2><div class="opts" id="opts"><button type="button" data-v="Google"><i class="dot g"></i>Google<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="ChatGPT"><i class="dot c"></i>ChatGPT<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="Copilot"><i class="dot m"></i>Copilot<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="Not sure yet"><i class="dot n"></i>Not sure<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button></div></form>
 <form class="talk ask" data-step="2" novalidate hidden><p class="about" id="about"></p><h2 tabindex="-1">How should we reach you?</h2><div class="how" id="how"><button type="button" data-v="tel" aria-pressed="false">Phone</button><button type="button" data-v="mail" aria-pressed="false">Email</button></div><div class="slot"><input class="say" id="tel" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="Your number" aria-label="Your phone number" hidden><input class="say" id="mail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="Your email" aria-label="Your email" hidden></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button><button class="back" type="button">Back</button></div></form>
-<form class="talk ask" data-step="3" novalidate hidden><h2><label for="who">And your name?</label></h2><input class="say" id="who" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Name"><p class="err" role="alert"></p><div class="go"><button class="btn">Write the email</button><button class="back" type="button">Back</button></div></form>
-<div class="talk ask" data-step="4" hidden><h2 tabindex="-1" id="got"></h2><p style="font-size:21px;margin:24px 0 34px;max-width:24em">Your email should be open with the message ready. Press send there and it comes straight to us.</p><div class="go"><a class="btn" id="mail2" href="mailto:jake@breakerops.com">Open it again</a><button class="back" type="button" id="cp">Copy message</button></div><p class="mono" style="margin-top:34px">To jake@breakerops.com</p></div>
+<form class="talk ask" data-step="3" novalidate hidden><h2><label for="who">And your name?</label></h2><input class="say" id="who" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="send" placeholder="Name"><input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><p class="err" role="alert"></p><div class="go"><button class="btn" id="send">Submit</button><button class="back" type="button">Back</button></div></form>
+<div class="talk ask" data-step="4" hidden><h2 tabindex="-1" id="got"></h2><p id="next" style="font-size:21px;margin:24px 0 0;max-width:24em"></p></div>
 </section>
 </main>
 <footer><div class="wrap"><span>BreakerOps</span><a href="/privacy/">Privacy</a><a href="mailto:jake@breakerops.com">jake@breakerops.com</a><span>Not affiliated with Google, OpenAI or Microsoft.</span></div></footer>
@@ -94,7 +94,7 @@ footer{margin-top:0}
  $('nums').innerHTML=[['Spent on ads',usd(a.spend)],['Leads, from calls and forms',a.leads],['For each lead, down from '+usd(p.cpl),usd(a.cpl)]].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join('');
  MOTION.start();
 // Contact: one question at a time.
- var msg='',box=$('contact'),at=0,way='',picked=[];
+ var box=$('contact'),at=0,way='',picked=[],busy=false,sent='',id='';
  function step(n,quiet){at=n;box.querySelectorAll('[data-step]').forEach(function(e){var on=+e.dataset.step===n;e.hidden=!on;e.classList.toggle('in',on&&n>0);if(on)e.querySelectorAll('.err').forEach(function(x){x.textContent='';});});
   $('about').textContent=picked.length&&picked[0]!=='Not sure yet'?'About '+picked.join(picked.length>2?', ':' and ')+' ads':'';
   var e=box.querySelector('[data-step="'+n+'"]'),t=e.querySelector('.say:not([hidden])')||e.querySelector('h2');if(t)t.focus({preventScroll:true});
@@ -117,13 +117,15 @@ footer{margin-top:0}
    if(way==='tel')return /^[\d\s()+.-]+$/.test(r)&&d.length>=10&&d.length<=15?step(3):fail('Enter a full phone number.');
    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r)?step(3):fail('Enter a full email address.');}
   if(!w)return fail('Enter your name.');
-  $('got').textContent='One last tap, '+w.split(/\s+/)[0]+'.';
-  var ads=picked[0]==='Not sure yet'?'Not sure yet':picked.join(', ');
-  msg='Name: '+w+'\n'+(way==='tel'?'Phone: ':'Email: ')+r+'\nAds on: '+ads;
-  var to='mailto:jake@breakerops.com?subject='+encodeURIComponent('Ads for '+w)+'&body='+encodeURIComponent(msg.replace(/\n/g,'\r\n'));
-  $('mail2').href=to;$('cp').textContent='Copy message';location.href=to;
-  step(4);});
- $('cp').onclick=function(){var b=this;navigator.clipboard.writeText(msg).then(function(){b.textContent='Copied';},function(){b.textContent='Could not copy';});};
+  if(busy)return;
+  var lead={name:w,ads:picked,hp:$('hp').value};lead[way==='tel'?'phone':'email']=r;
+  var key=JSON.stringify(lead),b=$('send'),stop=new AbortController(),t=setTimeout(function(){stop.abort();},25000);
+  if(key!==sent){sent=key;id=uid();}lead.id=id;busy=true;b.textContent='Sending';b.setAttribute('aria-busy','true');fail('');
+  fetch('https://euchkgnqxycqzgamucry.supabase.co/functions/v1/ad-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:stop.signal})
+   .then(function(x){if(!x.ok)throw 0;$('got').textContent='Got it, '+w.split(/\s+/)[0]+'.';$('next').textContent='We will reach out at '+r+'.';step(4);})
+   .catch(function(){if(at===3)fail('That did not send. Try again, or write to jake@breakerops.com.');})
+   .then(function(){clearTimeout(t);busy=false;b.textContent='Submit';b.removeAttribute('aria-busy');});});
+ function uid(){var a=crypto.getRandomValues(new Uint8Array(16));a[6]=a[6]&15|64;a[8]=a[8]&63|128;return Array.from(a,function(x){return(x+256).toString(16).slice(1);}).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');}
  mark();if(location.hash==='#contact')step(0);
 })();
 fetch('https://euchkgnqxycqzgamucry.supabase.co/functions/v1/page-view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:location.pathname,referrer:document.referrer,hp:''}),keepalive:true}).catch(function(){});
