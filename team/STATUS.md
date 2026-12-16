@@ -63,7 +63,12 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Wed Dec 9, 2:59 PM CT: #40 works on Jake's phone.** "Remind me to call John Friday about the panel" filed one calendar item, due Fri Dec 11, no time. Reply: "Got it. Call John about the panel, Fri Dec 11." Nothing dropped or failed, no errors in the `chat-send` log (Oscar's read-only check, 3:45 PM CT). The follow-up is done; only the merge is left.
 
-**Next, in order:**
-1. Jake's go to merge #40, so `main` matches live (`chat-send.ts` sha256 `8c45b501...6f78`). Until then a deploy from `main` would roll Matt back to the #39 version.
-2. Follow-up: reply says "noted" when only a note was saved (T15 nit).
-3. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`.
+**Thu Dec 10, 1:06 PM CT: #40 merged to `main`** by Oscar on Jake's "Yes" (1:05 PM CT, quoted on #40). Merge only, no deploy. Merge commit 4cc6951. `chat-send.ts` on `main` is sha256 `8c45b501adad719f73d6dd6cb8df45cfd212e4e660c1d46260b77aab8d8f6e78`, same as live (Oscar, Claude re-checked). Slice 1 and its follow-up are done; `main` matches production for `chat-send`.
+
+**Tue Dec 15, 5:20 PM CT: site changed today, Matt did not.** #42 to #45 merged on Jake's gos (quoted in each PR; not checked by Oscar before merge). www.breakerops.com now goes to /ads/, and the old electrician homepage lives at /matt/. `chat-send.ts` on `main` is still sha256 `8c45b501...6f78`. Side effect: #13 (signup verification, open since Nov 6) now conflicts in `index.html`. If Jake still wants it, its homepage change has to move to `matt/index.html` first. Do not resolve it by restoring the old `index.html`, that would undo the redirect.
+
+**Wed Dec 16, 5:20 PM CT: the ads contact form is live (#46, merged Tue Dec 15, 9:52 PM CT).** /ads/ now has a Submit button. It saves the lead to `ad_leads` through the `ad-lead` function, then emails jake@breakerops.com. Per the PR, Jake approved it, the table and function are live, and he got the test email. Not checked by Oscar; the PR says Jake was told before his go. Claude re-checked today: the live /ads/ page matches `main` (sha256 `3bbbf0a5...bc35`), and `chat-send.ts` on `main` is unchanged at `8c45b501...6f78`. The live function and table were not re-read. Small leftover: `backend/ads/ad-leads.sql` still says "NOT APPLIED until Jake says go", which is out of date.
+
+**Next, in order (none started, each needs Jake to pick it):**
+1. Follow-up: reply says "noted" when only a note was saved (T15 nit). Prompt change plus one re-run.
+2. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`. Live SQL and function changes, so Jake's go per step.
