@@ -9,7 +9,7 @@
 <style>
 /* The first screen is the only thing in view: taller than any phone's toolbar, content placed in the safe part. */
 .first{position:relative;isolation:isolate;min-height:100vh;min-height:100lvh;display:flex;flex-direction:column}
-.lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.first{overflow:hidden}.glow{position:absolute;left:-420px;top:-420px;width:840px;height:840px;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;will-change:transform,opacity;background:radial-gradient(circle,rgba(242,243,244,.13) 0,rgba(242,243,244,.06) 28%,rgba(242,243,244,.02) 50%,rgba(242,243,244,0) 70%)}
 .first .st{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;flex-direction:column;justify-content:center;padding-bottom:84px;width:100%}
 .first h1{font-size:clamp(37px,11.8vw,92px);letter-spacing:-.04em}
 .first h1 span{display:block;white-space:nowrap;width:fit-content;padding-bottom:.17em;margin-bottom:.13em;background:linear-gradient(#fff,#fff) 0 100%/100% .1em no-repeat;animation:bar .7s cubic-bezier(.2,.8,.2,1) backwards}
@@ -89,7 +89,7 @@ footer{margin-top:0}
 <footer><div class="wrap"><span>BreakerOps</span><a href="/privacy/">Privacy</a><a href="mailto:jake@breakerops.com">jake@breakerops.com</a><span>Not affiliated with Google, OpenAI or Microsoft.</span></div></footer>
 <script src="/ads/sample.js?v=5"></script>
 <script src="/ads/motion.js?v=4"></script>
-<script src="/ads-preview/lines.js?v=1"></script>
+<script src="/ads-preview/glow.js?v=1"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4);
