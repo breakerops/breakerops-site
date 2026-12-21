@@ -53,6 +53,11 @@
 .go{display:flex;align-items:center;gap:26px}.back{border:0;background:none;color:var(--mut);font-family:inherit;font-weight:600;font-size:18px;min-height:54px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .about{font-size:17px;color:var(--mut);margin-bottom:18px}
 footer{margin-top:0}
+@media(pointer:coarse){html{scroll-snap-type:y mandatory}}.first,main>section,.pale>section,.blue>section{scroll-snap-align:start;scroll-snap-stop:always}footer{scroll-snap-align:end}
+.next{position:fixed;left:50%;bottom:22px;z-index:5;width:52px;height:52px;margin-left:-26px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid currentColor;background:rgba(21,24,27,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s,transform .25s;animation:nudge 2.4s ease-in-out infinite}
+.next.lt{background:rgba(242,243,244,.6);color:var(--navy)}.next:hover{background:#fff;color:var(--navy);border-color:#fff}.next.gone{opacity:0;pointer-events:none}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(6px)}90%{transform:translateY(-2px)}}
+.first .st{padding-bottom:110px}
 @media(min-width:900px){
 .scr{padding-top:110px;padding-bottom:110px}.orb canvas{max-width:440px}
 .first h1{font-size:clamp(48px,min(6.9vw,10.2vh),100px)}.first .st{padding-left:clamp(20px,7vw,104px)}.first .mono{font-size:17px}
@@ -89,7 +94,8 @@ footer{margin-top:0}
 <footer><div class="wrap"><span>BreakerOps</span><a href="/privacy/">Privacy</a><a href="mailto:jake@breakerops.com">jake@breakerops.com</a><span>Not affiliated with Google, OpenAI or Microsoft.</span></div></footer>
 <script src="/ads/sample.js?v=5"></script>
 <script src="/ads/motion.js?v=4"></script>
-<script src="/ads-preview/glow.js?v=1"></script>
+<script src="/ads/glow.js?v=1"></script>
+<script src="/ads-preview/snap.js?v=4"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4);
