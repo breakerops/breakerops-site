@@ -3,7 +3,7 @@
 <title>BreakerOps | Google, ChatGPT and Copilot ads</title><meta name="description" content="We run your ads on Google, ChatGPT and Copilot, show you what you spent and what came back, and write down every change.">
 <meta name="theme-color" content="#15181b">
 <meta property="og:title" content="BreakerOps | Google, ChatGPT and Copilot ads"><meta property="og:description" content="We run your ads on Google, ChatGPT and Copilot, show you what you spent and what came back, and write down every change."><meta property="og:site_name" content="BreakerOps"><meta property="og:type" content="website"><meta property="og:url" content="https://www.breakerops.com/ads/"><meta property="og:image" content="https://www.breakerops.com/ads/social.png?v=3"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/brand-icon-v2.png" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4" sizes="180x180">
+<link rel="icon" href="/ads/icon.png?v=1" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/ads/apple-touch-icon.png?v=1" sizes="180x180">
 <link rel="preload" href="/ads/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ads/ads.css?v=9">
 <style>
@@ -54,19 +54,23 @@
 .about{font-size:17px;color:var(--mut);margin-bottom:18px}
 footer{margin-top:0}
 @media(pointer:coarse){html{scroll-snap-type:y mandatory}}.first,main>section,.pale>section,.blue>section{scroll-snap-align:start;scroll-snap-stop:always}footer{scroll-snap-align:end}
-.next{position:fixed;left:50%;bottom:22px;z-index:5;width:52px;height:52px;margin-left:-26px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid currentColor;background:rgba(21,24,27,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s,transform .25s;animation:nudge 2.4s ease-in-out infinite}
-.next.lt{background:rgba(242,243,244,.6);color:var(--navy)}.next:hover{background:#fff;color:var(--navy);border-color:#fff}.next.gone{opacity:0;pointer-events:none}
+.arrows{position:fixed;left:50%;bottom:22px;z-index:5;display:flex;gap:12px;transform:translateX(-50%)}.next{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid currentColor;background:rgba(21,24,27,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s,transform .25s;animation:nudge 2.4s ease-in-out infinite}
+.next.lt{background:rgba(242,243,244,.6);color:var(--navy)}.next:hover{background:#fff;color:var(--navy);border-color:#fff}.next.gone{display:none}.next.up{animation:none}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(6px)}90%{transform:translateY(-2px)}}
 .first .st{padding-bottom:110px}
+.bar{position:fixed;top:0;left:0;right:0;z-index:6;background:var(--navy);transition:background .25s,color .25s}.bar.lt{color:var(--navy)}
+.first{padding-top:84px}
+main>section,.pale>section,.blue>section{scroll-margin-top:0}.scr{padding-top:110px}
 @media(min-width:900px){
 .scr{padding-top:110px;padding-bottom:110px}.orb canvas{max-width:440px}
 .first h1{font-size:clamp(48px,min(6.9vw,10.2vh),100px)}.first .st{padding-left:clamp(20px,7vw,104px)}.first .mono{font-size:17px}
 .svc{grid-template-columns:1fr 1fr;gap:96px;align-items:center}.svc.flip>figure{order:-1}
 .nums{grid-template-columns:repeat(3,1fr);gap:40px;align-items:start;margin:72px 0 96px}.nums div{width:auto}.nums div:nth-child(2){margin:90px 0 0}.nums div:nth-child(3){margin:30px 0 0}.nums dd{font-size:clamp(80px,9vw,118px)}
-.deal dl div{display:grid;grid-template-columns:1.8fr 1fr;gap:40px;align-items:end;margin-bottom:26px}.deal dd{margin:0 0 10px}
+.deal dl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:56px;row-gap:18px;align-items:center}.deal dl div{display:contents}.deal dd{margin:0;font-size:18px;line-height:1.45;max-width:26em}
 @media(max-height:500px) and (orientation:landscape){.top{padding-top:10px;padding-bottom:6px}.first .st{min-height:calc(100svh - 64px);padding-bottom:18px}.first h1{font-size:clamp(30px,11vh,52px)}.first .mono{margin:10px 0 14px}}
 </style></head><body>
-<div class="first"><header class="wrap top" style="width:100%"><a class="brand" href="/ads/">BreakerOps</a><a class="nav" href="#contact">Contact</a></header>
+<div class="bar"><header class="wrap top"><a class="brand" href="/ads/">BreakerOps</a><a class="nav" href="#contact">Contact</a></header></div>
+<div class="first">
 <div class="wrap st"><h1><span>We run your ads</span> <span>on Google,</span> <span>ChatGPT</span> <span>and Copilot.</span></h1>
 <p class="mono">Choose one, or run any mix.</p>
 <div><a class="btn" href="#contact">Talk to us</a></div></div></div>
@@ -95,7 +99,7 @@ footer{margin-top:0}
 <script src="/ads/sample.js?v=5"></script>
 <script src="/ads/motion.js?v=4"></script>
 <script src="/ads/glow.js?v=1"></script>
-<script src="/ads-preview/snap.js?v=5"></script>
+<script src="/ads-preview/snap.js?v=6"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4);
