@@ -28,11 +28,10 @@ input:focus{outline:2px solid #ffbe78;outline-offset:2px}
 </div></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// One login for everyone. Customers land on the client report. The admin account lands on the all-clients view.
-// Who is admin is decided by the database (is_admin), never by anything on this page.
+// One login for everyone. The dashboard asks the database what this login may see.
 var sb=supabase.createClient('https://euchkgnqxycqzgamucry.supabase.co','sb_publishable_wDN_uKDfrxffFmqxKKOZXw_bMIlhHne');
 var m=document.getElementById('m'),em=document.getElementById('em');
-function route(){sb.rpc('is_admin').then(function(r){location.replace(r.data===true?'/ads/clients/':'/ads/client/');});}
+function route(){location.replace('/ads/dashboard/');}
 sb.auth.getSession().then(function(r){if(r.data.session)route();});
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();m.className='msg';m.textContent='Checking...';
  sb.auth.signInWithPassword({email:em.value.trim(),password:document.getElementById('pw').value}).then(function(r){

@@ -1,41 +1,43 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BreakerOps | Set a new password</title><meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#111111">
-<script>
-(function(){var pref='auto';try{pref=localStorage.getItem('breakerops.appearance')||'auto';}catch(e){}var mq=window.matchMedia('(prefers-color-scheme: dark)');function apply(){document.documentElement.dataset.theme=pref==='dark'||(pref==='auto'&&mq.matches)?'dark':'light';document.documentElement.style.colorScheme=document.documentElement.dataset.theme;}window.breakerAppearance={get:function(){return pref;},set:function(p){if(['light','dark','auto'].indexOf(p)<0)return;pref=p;try{localStorage.setItem('breakerops.appearance',p);}catch(e){}apply();}};if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);window.addEventListener('storage',function(e){if(e.key==='breakerops.appearance'){pref=e.newValue||'auto';apply();}});apply();})();
-</script>
-<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}a{color:#111}.wrap{max-width:720px;margin:0 auto;padding:0 22px}header{padding:20px 0}.hi{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:20px}.brand span{font-weight:400}.btn{display:inline-block;background:#111;color:#fff;border:2px solid #111;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}.btn:hover{background:#fff;color:#111}.btn.s{background:#fff;color:#111;padding:6px 14px;font-size:15px}.btn.s:hover{background:#111;color:#fff}.btn[disabled]{opacity:.45;cursor:default}.btn[disabled]:hover{background:#fff;color:#111}input{width:100%;font:inherit;padding:12px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;margin:6px 0 14px}label{font-size:15px;font-weight:600}h1{font-size:30px;letter-spacing:-.02em;margin:20px 0 14px}h2{font-size:20px;margin:34px 0 8px}.fine{font-size:14px;color:#444}.msg{min-height:22px;font-size:15px}.msg.ok{display:block;border:2px solid #111;border-radius:10px;padding:14px;font-size:18px;font-weight:700;margin:14px 0}
-:root{--bg:#fff;--fg:#111;--muted:#595959;--border:#d8d8dc;--panel:#e9e9eb;--accent:#007aff;--bad:#b00020}
-:root[data-theme=dark]{--bg:#171717;--fg:#e8e8ed;--muted:#aaaab0;--border:#3a3a3c;--panel:#292929;--accent:#3898ff;--bad:#ff8a95}
-body{background:var(--bg);color:var(--fg)}a{color:var(--accent)}.brand{color:var(--fg)}.btn{background:var(--fg);color:var(--bg);border-color:var(--fg)}.btn:hover{background:var(--bg);color:var(--fg)}.btn.s,input,select{background:var(--bg);color:var(--fg);border-color:var(--border)}.btn.s:hover{background:var(--fg);color:var(--bg)}.fine,.list small,.int small,.grid .d,.menu .who,.pg .note small{color:var(--muted)}.grid,.list,.int,.pg .note,.pg .price,.msg.ok{border-color:var(--border)}.grid div{border-color:var(--border)}.grid .t{background:var(--fg);color:var(--bg)}.menu{background:var(--bg);border-color:var(--border)}#mm button{background:var(--bg);color:var(--fg);border-color:var(--border)}.seg button,.nav button,.tabs button{background:var(--bg);color:var(--fg);border-color:var(--border)}.seg button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}.today{outline-color:var(--accent)}.pg .bad{color:var(--bad)}select{font:inherit;padding:10px;border:1px solid var(--border);border-radius:10px;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
-.thought{background:var(--panel);border-radius:20px;padding:18px;margin:16px 0}.thought h2{font-size:18px;margin:0}.thought p{font-size:16px;margin:6px 0 12px}.thought details{border-top:1px solid var(--border);font-size:14px}.thought summary{color:var(--accent);padding:12px 0;cursor:pointer;list-style:none}.thought summary::-webkit-details-marker{display:none}.thought .evidence{color:var(--muted);white-space:pre-line}.thought-actions{display:flex;gap:12px;margin-top:12px}.thought-actions button{font:inherit;font-size:16px;color:var(--muted);border:1px solid var(--border);border-radius:22px;background:transparent;padding:9px 22px;cursor:pointer}.thought-actions button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}.thought-dot{display:inline-block;background:var(--accent);width:6px;height:6px;border-radius:50%;margin-left:6px;vertical-align:middle}.thought-empty{margin:30px 0;font-size:18px}.thought-empty p{font-size:16px;color:var(--muted)}.back-link{font-size:15px}.appearance{margin:20px 0}.appearance label{display:block;margin-bottom:8px}.thought-foot{font-size:13px;color:var(--muted);margin-top:42px}
-</style><link rel="icon" href="/assets/img/brand-icon-v2.png" type="image/png" sizes="256x256"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4" sizes="180x180"><meta property="og:title" content="BreakerOps | Set a new password"><meta property="og:description" content="A personal assistant for your business. You just text it."><meta property="og:site_name" content="BreakerOps"><meta property="og:type" content="website"><meta property="og:image" content="https://www.breakerops.com/assets/img/social-preview-v2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BreakerOps logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.breakerops.com/assets/img/social-preview-v2.png"></head><body>
-<header><div class="wrap hi"><a class="brand" href="/">Breaker<span>Ops</span></a></div></header>
-<main><div class="wrap" style="max-width:420px">
-<h1>Choose a new password</h1>
-<form id="f" style="display:none"><label for="p1">New password</label><input id="p1" type="password" autocomplete="new-password" minlength="10" required>
+<meta name="robots" content="noindex,nofollow">
+<title>BreakerOps | New password</title>
+<link rel="icon" href="/ads/icon.png?v=1" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/ads/apple-touch-icon.png?v=1" sizes="180x180">
+<link rel="stylesheet" href="/ads/ads.css?v=9">
+<style>
+body{background:var(--navy);color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;display:flex;align-items:center}
+.box{width:100%;max-width:420px;margin:0 auto;padding-bottom:60px}
+h1{font-weight:800;font-stretch:112%;font-size:clamp(38px,9.5vw,54px);line-height:1;letter-spacing:-.035em;margin:0 0 30px}
+label{display:block;font-weight:700;font-size:15px;margin:18px 0 8px}
+input{width:100%;min-height:54px;padding:0 16px;border-radius:4px;border:1.5px solid #fff;background:transparent;color:#fff;font:inherit;font-size:17px}
+input:focus{outline:2px solid #ffbe78;outline-offset:2px}
+.btn{width:100%;margin-top:28px;box-shadow:4px 4px 0 #5b656e}
+.msg{min-height:24px;margin:16px 0 0;font-size:16px}.msg.ok{color:#ffd9ad}
+.fine{font-size:15px;color:#c3cad0;margin:12px 0 0}.fine a{color:#fff}
+</style></head><body>
+<header class="wrap top"><a class="brand" href="/ads/">BreakerOps</a></header>
+<main><div class="wrap"><div class="box">
+<h1>New password</h1>
+<form id="f" hidden><label for="p1">New password</label><input id="p1" type="password" autocomplete="new-password" minlength="10" required>
 <label for="p2">Type it again</label><input id="p2" type="password" autocomplete="new-password" minlength="10" required>
-<button class="btn" id="go" type="submit">Save password</button>
+<button class="btn" type="submit">Save password</button>
 <p class="fine">At least 10 characters.</p></form>
 <p class="msg" id="m" role="status">Checking your link...</p>
-<p class="fine" id="bad" style="display:none"><a href="/login/">Back to log in</a> and use "Forgot password" to get a new link.</p>
-</div></main>
+<p class="fine" id="bad" hidden><a href="/ads/login/">Back to log in</a>, then pick Forgot password for a new link.</p>
+</div></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var sb=supabase.createClient('https://euchkgnqxycqzgamucry.supabase.co','sb_publishable_wDN_uKDfrxffFmqxKKOZXw_bMIlhHne');
-var m=document.getElementById('m'),f=document.getElementById('f'),ready=false;
-function show(){ready=true;f.style.display='block';m.textContent='';}
-function fail(t){m.className='msg ok';m.textContent=t||'This link has expired or was already used.';document.getElementById('bad').style.display='block';}
+var $=function(i){return document.getElementById(i);},m=$('m'),f=$('f'),ready=false;
+function show(){ready=true;f.hidden=false;$('bad').hidden=true;m.textContent='';}
 sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY')show();});
-setTimeout(function(){if(!ready)fail();},4000);
-f.addEventListener('submit',function(e){e.preventDefault();
- var a=document.getElementById('p1').value,b=document.getElementById('p2').value;
+setTimeout(function(){if(!ready){m.textContent='This link has expired or was already used.';$('bad').hidden=false;}},4000);
+f.addEventListener('submit',function(e){e.preventDefault();var a=$('p1').value;
  if(a.length<10){m.textContent='Use at least 10 characters.';return;}
- if(a!==b){m.textContent='The two passwords do not match.';return;}
+ if(a!==$('p2').value){m.textContent='The two passwords do not match.';return;}
  m.textContent='Saving...';
- sb.auth.updateUser({password:a}).then(function(r){
-  if(r.error){m.className='msg ok';m.textContent=r.error.message||'That did not work. Try again.';return;}
-  m.className='msg ok';m.textContent='Password saved. Taking you in...';setTimeout(function(){location.replace('/app/');},1200);});
+ sb.auth.updateUser({password:a}).then(function(r){if(r.error){m.textContent=r.error.message||'That did not work. Try again.';return;}
+  m.textContent='Password saved. Taking you in...';setTimeout(function(){location.replace('/ads/dashboard/');},1200);});
 });
 </script></body></html>
