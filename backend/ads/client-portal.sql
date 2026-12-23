@@ -1,5 +1,5 @@
 -- BreakerOps ads client portal: who can see which business's numbers.
--- Check the live database first; it has drifted from this repo.
+-- APPLIED to the live BreakerOps database Dec 23, 2026, on Jake's go. Do not run again.
 -- One login for everyone. A customer sees only their own business. The admin (is_admin) sees every business.
 -- Numbers are written only by the server (service_role). The website key cannot write anything.
 begin;
