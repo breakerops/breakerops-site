@@ -15,8 +15,9 @@
  function before(){var y=window.scrollY-8,p=null;for(var i=0;i<list.length;i++)if(top(list[i])<y)p=list[i];return p;}
  function under(y){var e=document.elementsFromPoint(window.innerWidth/2,y).filter(function(x){return !pad.contains(x)&&!(bar&&bar.contains(x));})[0];return e&&e.closest('.pale,.blue');}
  function upd(){
-  var end=list[list.length-1].getBoundingClientRect().top<window.innerHeight*.5,start=window.scrollY<40,hide=phone.matches&&!start;
-  dn.classList.toggle('gone',end||hide);up.classList.toggle('gone',start||hide);
+  var end=list[list.length-1].getBoundingClientRect().top<window.innerHeight*.5,start=window.scrollY<40;
+  dn.classList.toggle('gone',end);up.classList.toggle('gone',start);
+  pad.classList.toggle('side',phone.matches&&!start);
   var lt=!!under(window.innerHeight-48);dn.classList.toggle('lt',lt);up.classList.toggle('lt',lt);
   if(bar){var l=under(bar.offsetHeight/2);bar.classList.toggle('lt',!!l);bar.style.background=l?getComputedStyle(l).backgroundColor:'';}
  }

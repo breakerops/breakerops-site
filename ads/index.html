@@ -56,6 +56,7 @@ footer{margin-top:0}
 @media(pointer:coarse){html{scroll-snap-type:y mandatory}}.first,main>section,.pale>section,.blue>section{scroll-snap-align:start;scroll-snap-stop:always}footer{scroll-snap-align:end}
 .arrows{position:fixed;left:50%;bottom:22px;z-index:5;display:flex;gap:12px;transform:translateX(-50%)}.next{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid currentColor;background:rgba(21,24,27,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .25s,transform .25s;animation:nudge 2.4s ease-in-out infinite}
 .next.lt{background:rgba(242,243,244,.6);color:var(--navy)}.next:hover{background:#fff;color:var(--navy);border-color:#fff}.next.gone{display:none}.next.up{animation:none}
+.arrows.side{left:auto;right:8px;bottom:14px;transform:none;flex-direction:column;gap:8px}.arrows.side .next{width:44px;height:44px}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(6px)}90%{transform:translateY(-2px)}}
 .first .st{padding-bottom:110px}
 .bar{position:fixed;top:0;left:0;right:0;z-index:6;background:var(--navy);transition:background .25s,color .25s}.bar.lt{color:var(--navy)}
@@ -100,7 +101,7 @@ main>section,.pale>section,.blue>section{scroll-margin-top:0}.scr{padding-top:11
 <script src="/ads/sample.js?v=5"></script>
 <script src="/ads/motion.js?v=4"></script>
 <script src="/ads/glow.js?v=1"></script>
-<script src="/ads/snap.js?v=2"></script>
+<script src="/ads/snap.js?v=3"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4);
