@@ -71,6 +71,8 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Fri Dec 25, 5:20 PM CT: more site changes, Matt did not change.** #47 to #51 merged Dec 21 to 23 on Jake's gos (quoted in each PR; not checked by Oscar before merge). /ads/ got the one-screen layout, a pinned top bar and a Log in link, and /ads/dashboard/ now reads live tables behind the login. `backend/ads/client-portal.sql` (three `ad_*` tables, read rules, `ad_clients_overview`) is recorded as applied Dec 23. Claude read it today: the admin function has both guards from CLAUDE.md rule 9 (EXECUTE revoked from public and anon, NULL-safe `coalesce(is_admin(), false)` check), and the website key can only read its own business's rows. The live database was not re-read. `chat-send.ts` on `main` is unchanged at `8c45b501...6f78`. No open questions from Oscar, nothing waiting on Claude.
 
+**Sat Dec 26, 5:20 PM CT: two small /ads/ changes, Matt did not change.** #52 and #53 were made and merged today by Jake's own account (breakerops), so they carry his go; not checked by Oscar before merge. #52 makes the first-screen headline a link to the contact form. #53 keeps the up and down arrows on phones, moved to the right edge after the first screen, instead of hiding them. Both are `ads/` only. `chat-send.ts` on `main` is unchanged at `8c45b501...6f78`. No open questions from Oscar, nothing waiting on Claude.
+
 **Next, in order (none started, each needs Jake to pick it):**
 1. Follow-up: reply says "noted" when only a note was saved (T15 nit). Prompt change plus one re-run.
 2. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`. Live SQL and function changes, so Jake's go per step.
