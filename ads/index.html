@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BreakerOps | Google, ChatGPT and Copilot ads</title><meta name="description" content="We run your ads on Google, ChatGPT and Copilot, show you what you spent and what came back, and write down every change."><link rel="canonical" href="https://www.breakerops.com/ads/">
-<meta name="theme-color" content="#15181b">
-<meta property="og:title" content="BreakerOps | Google, ChatGPT and Copilot ads"><meta property="og:description" content="We run your ads on Google, ChatGPT and Copilot, show you what you spent and what came back, and write down every change."><meta property="og:site_name" content="BreakerOps"><meta property="og:type" content="website"><meta property="og:url" content="https://www.breakerops.com/ads/"><meta property="og:image" content="https://www.breakerops.com/ads/social.png?v=3"><meta name="twitter:card" content="summary_large_image">
+<title>BreakerOps | ChatGPT ads</title><link rel="preload" href="/ads/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="We run your ChatGPT ads, plus Google and Copilot, show you what you spent and what came back, and write down every change."><link rel="canonical" href="https://www.breakerops.com/ads/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="BreakerOps | ChatGPT ads"><meta property="og:description" content="We run your ChatGPT ads, plus Google and Copilot, show you what you spent and what came back, and write down every change."><meta property="og:site_name" content="BreakerOps"><meta property="og:type" content="website"><meta property="og:url" content="https://www.breakerops.com/ads/"><meta property="og:image" content="https://www.breakerops.com/ads/social.png?v=3"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/ads/icon.png?v=1" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/ads/apple-touch-icon.png?v=1" sizes="180x180">
-<link rel="preload" href="/ads/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="/ads/ads.css?v=9">
 <style>
 /* The first screen is the only thing in view: taller than any phone's toolbar, content placed in the safe part. */
@@ -70,42 +70,91 @@ main>section,.pale>section,.blue>section{scroll-margin-top:0}.scr{padding-top:11
 .nums{grid-template-columns:repeat(3,1fr);gap:40px;align-items:start;margin:72px 0 96px}.nums div{width:auto}.nums div:nth-child(2){margin:90px 0 0}.nums div:nth-child(3){margin:30px 0 0}.nums dd{font-size:clamp(80px,9vw,118px)}
 .deal dl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:56px;row-gap:18px;align-items:center}.deal dl div{display:contents}.deal dd{margin:0;font-size:18px;line-height:1.45;max-width:26em}
 @media(max-height:500px) and (orientation:landscape){.top{padding-top:10px;padding-bottom:6px}.first .st{min-height:calc(100svh - 64px);padding-bottom:18px}.first h1{font-size:clamp(30px,11vh,52px)}.first .mono{margin:10px 0 14px}}
+
+}
+.chat{width:100%;max-width:420px;border:1.5px solid var(--line);border-radius:18px;padding:14px;background:#1d2125;font-size:15px;line-height:1.45}
+.chat .q{margin:0 0 10px auto;width:fit-content;max-width:85%;background:#343a40;border-radius:16px;padding:8px 13px}
+.chat .a{margin:0 0 12px;color:#dfe3e6}
+.ad{background:#fff;color:var(--navy);border-radius:12px;padding:11px 13px}.ad small{display:block;font-weight:700;color:var(--mutd);font-size:12px}.ad b{display:block;font-size:17px}
+.ex{font-size:13px;color:var(--mut);margin:8px 0 0}
+.first .chat{margin:22px 0 6px}.first .ex{margin-bottom:20px}.first .mono{margin:18px 0 0}
+.first{padding-top:72px}.first .st{justify-content:flex-start;padding-top:8px}
+.dash{margin:28px 0 30px;background:var(--navy);color:#fff;border-radius:18px;padding:18px;max-width:520px}
+.dash h3{font-size:22px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 20px}
+.tiles div{border-bottom:4px solid #fff;padding-bottom:6px}.tiles span{display:block;font-size:13px;color:var(--mut)}.tiles b{font-size:34px;letter-spacing:-.03em}
+.bars{display:flex;justify-content:space-around;align-items:flex-end;height:130px;border-bottom:4px solid #fff}
+.bars div{display:flex;flex-direction:column;align-items:center;width:30px}.bars i{display:block;width:100%;margin-top:2px}.bars b{font-size:14px}
+.weeks{display:flex;justify-content:space-around;font-size:12px;color:var(--mut);margin-top:6px}
+.key{display:flex;gap:14px;font-size:13px;margin-bottom:8px;flex-wrap:wrap}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.chg{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}.chg span{display:block;font-size:13px;color:var(--mut)}
+@media(max-width:899px){.first h1{font-size:clamp(30px,9vw,60px)}}
+@font-face{font-family:Inter;src:url(/ads/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--disp:Inter,system-ui,sans-serif;--mono:Inter,system-ui,sans-serif}
+body{font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,.big,.first h1,.open{letter-spacing:-.025em;word-spacing:0;font-weight:600}
+.brand{font-stretch:normal;font-weight:700}
+.btn{border-radius:999px;box-shadow:none!important;font-weight:600}
+.chat{background:#fff;color:#0d0d0d;border-color:#e3e3e3}
+.chat .q{background:#f4f4f4;color:#0d0d0d}.chat .a{color:#0d0d0d}
+.chat .ad{background:#fff;border:1px solid #e3e3e3;color:#0d0d0d}.chat .ad small{color:#6e6e6e}
+.first .keep{font-size:19px;font-weight:600;margin:0 0 16px}
+/* light mode, whole page */
+:root{color-scheme:light;--navy:#fff;--pale:#f7f7f8;--blue:#f7f7f8;--mut:#5d5d5d;--mutd:#5d5d5d;--line:#e3e3e3;--warn:#a4510a}
+html,body{background:#fff;color:#0d0d0d}
+.bar,.bar.lt{background:#fff;color:#0d0d0d}
+.pale,.blue{background:#f7f7f8;color:#0d0d0d}
+.glow{display:none}
+.first h1 span,.svc h2,.open,.say,.opts button[aria-pressed=true]{background-image:linear-gradient(#0d0d0d,#0d0d0d)}
+.open,.say,.opts button{color:#0d0d0d}.say{caret-color:#0d0d0d}
+.opts button{background-image:linear-gradient(#e3e3e3,#e3e3e3)}
+.opts svg{stroke:#0d0d0d}.dot.c{filter:invert(1)}
+.btn,.pale .btn,.blue .btn{background:#0d0d0d;color:#fff;border-color:#0d0d0d}
+.how button{border-color:#0d0d0d;color:#0d0d0d}.how button[aria-pressed=true]{background:#0d0d0d;color:#fff}
+.chat{box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.dash{background:#fff;color:#0d0d0d;border:1px solid #e3e3e3}.tiles div,.bars{border-color:#e3e3e3}
+.next,.next.lt{background:rgba(255,255,255,.8);color:#0d0d0d}.next:hover{background:#0d0d0d;color:#fff;border-color:#0d0d0d}
+footer{border-top:1px solid #e3e3e3}
+.first h1 span,.svc h2,.open{background-image:none}.first h1 span{animation:none;padding-bottom:0;margin-bottom:0}.svc h2{padding-top:0}
+.deal .flow{display:flex;align-items:stretch;gap:0;margin:28px 0 16px;max-width:520px}
+.flow .you{display:flex;align-items:center;justify-content:center;width:72px;flex:none;border-radius:16px;background:#0d0d0d;color:#fff;font-weight:700}
+.flow .ways{flex:1;display:grid;gap:10px}.flow p{position:relative;margin:0 0 0 34px;background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:10px 12px}
+.flow p:before{content:"\2192";position:absolute;left:-27px;top:50%;transform:translateY(-50%);font-size:22px}
+.flow em{display:block;font-style:normal;font-size:13px;color:#5d5d5d}.flow strong{font-size:15px}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.cards li{background:#fff;border:1px solid #e3e3e3;border-radius:16px;padding:14px}.cards b{display:block;font-size:18px;margin:8px 0 2px}.cards span{display:block;font-size:14px;line-height:1.35;color:#5d5d5d}
+.deal .fine{font-size:14px;color:#5d5d5d;margin-top:14px}
+.deal .cards,.cards{margin-top:28px!important}
+.first .also{font-size:21px;font-weight:600;margin:0 0 18px;color:#0d0d0d}
+.first .ex{font-size:17px;font-weight:600;color:#0d0d0d;margin:18px 0}
 </style></head><body>
 <div class="bar"><header class="wrap top"><a class="brand" href="/ads/">BreakerOps</a><span class="links"><a class="nav" href="#contact">Contact</a><a class="nav" href="/ads/login/">Log in</a></span></header></div>
 <div class="first">
-<div class="wrap st"><h1><a href="#contact" style="color:inherit;text-decoration:none"><span>We run your ads</span> <span>on Google,</span> <span>ChatGPT</span> <span>and Copilot.</span></a></h1>
-<p class="mono">Choose one, or run any mix.</p>
+<div class="wrap st"><h1><a href="#contact" style="color:inherit;text-decoration:none"><span>We run your</span> <span>ChatGPT</span> <span>ads.</span></a></h1>
+<div class="chat"><p class="q">Why is my car making a grinding noise?</p><p class="a">Grinding when you brake often means worn pads. Have a shop check them soon.</p><div class="ad"><small>Sponsored</small><b>Cedar Auto Repair</b>Same week brake visits. Call to book.</div></div><p class="ex">Want Google or Microsoft ads too?</p>
 <div><a class="btn" href="#contact">Talk to us</a></div></div></div>
 <main>
-<section class="wrap scr"><div class="svc"><div><h2>Google ads.<br>Be there when they&nbsp;search.</h2><p>We set up your ads, write them, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="Google">Ask about Google ads</a></div>
-<figure class="orb"><canvas data-draw="g" id="og" aria-hidden="true"></canvas><figcaption class="mono">&ldquo;electrician near me&rdquo;<span>Someone searching on Google</span></figcaption></figure></div></section>
-<section class="wrap scr"><div class="svc flip"><div><h2>ChatGPT ads.<br>Be there when they&nbsp;ask.</h2><p>Your ad can show below the answer. We set it up, write it, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="ChatGPT">Ask about ChatGPT ads</a></div>
+<section class="wrap scr"><div class="svc"><div><h2>ChatGPT ads.<br>Be there when they&nbsp;ask.</h2><p>Your ad can show below the answer. We set it up, write it, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="ChatGPT">Ask about ChatGPT ads</a></div>
 <figure class="orb"><canvas data-draw="c" id="oc" aria-hidden="true"></canvas><figcaption class="mono">&ldquo;Why is my car making a grinding noise?&rdquo;<span>Someone asking ChatGPT</span></figcaption></figure></div></section>
+
+<section class="wrap scr"><div class="svc flip"><div><h2>Google ads.<br>Be there when they&nbsp;search.</h2><p>We set up your ads, write them, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="Google">Ask about Google ads</a></div>
+<figure class="orb"><canvas data-draw="g" id="og" aria-hidden="true"></canvas><figcaption class="mono">&ldquo;electrician near me&rdquo;<span>Someone searching on Google</span></figcaption></figure></div></section>
 <section class="wrap scr"><div class="svc"><div><h2>Copilot ads.<br>Be there when they&nbsp;compare.</h2><p>Your ad can show below Copilot answers and in Bing searches, since both run on Microsoft ads. We write it, and count every call and form that comes back.</p><a class="btn" href="#contact" data-pick="Copilot">Ask about Copilot ads</a></div>
 <figure class="orb"><canvas data-draw="m" id="om" aria-hidden="true"></canvas><figcaption class="mono">&ldquo;What does a new furnace cost?&rdquo;<span>Someone asking Copilot</span></figcaption></figure></div></section>
-<div class="pale"><section class="wrap scr"><div class="rep"><h2>You see what came back.</h2><dl class="nums" id="nums"></dl><a class="btn" href="/ads/client/">See a sample report</a><p class="mono" style="margin-top:26px;font-size:15px">Four weeks for a made-up shop.</p></div></section></div>
-<div class="blue"><section class="wrap scr"><div class="deal"><h2 style="font-size:24px;letter-spacing:-.02em">The terms</h2><dl style="margin-top:34px">
-<div><dt>Your accounts,</dt><dd>If you leave, your ads and your history stay with you.</dd></div>
-<div><dt>No markup,</dt><dd>You pay Google, OpenAI and Microsoft directly.</dd></div>
-<div><dt>One flat fee,</dt><dd>You get the monthly price in writing before we start.</dd></div>
-<div><dt>Month to month.</dt><dd>No long contract. We do not promise a number of leads, so you can leave if it is not working.</dd></div></dl></div></section></div>
+<div class="blue"><section class="wrap scr"><div class="deal"><h2>Simple terms.</h2><ul class="cards"><li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg><b>You own it</b><span>Ads and history stay yours.</span></li><li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><b>No markup</b><span>You pay the platforms directly.</span></li><li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.3"/></svg><b>Flat fee</b><span>Price in writing first.</span></li><li><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Monthly</b><span>Leave when you want.</span></li></ul><p class="fine">We do not promise a number of leads.</p></div></section></div>
 <section class="wrap scr" id="contact">
 <div class="talk" data-step="0"><div class="wait" aria-hidden="true"><i class="dot g"></i><i class="dot c"></i><i class="dot m"></i></div><button class="open" type="button" id="open">Get in touch</button><p class="mono alt-way">Or write to <a href="mailto:jake@breakerops.com">jake@breakerops.com</a></p></div>
-<form class="talk ask" data-step="1" novalidate hidden><h2 tabindex="-1">What do you want to run?</h2><div class="opts" id="opts"><button type="button" data-v="Google"><i class="dot g"></i>Google<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="ChatGPT"><i class="dot c"></i>ChatGPT<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="Copilot"><i class="dot m"></i>Copilot<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="Not sure yet"><i class="dot n"></i>Not sure<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button></div></form>
+<form class="talk ask" data-step="1" novalidate hidden><h2 tabindex="-1">What do you want to run?</h2><div class="opts" id="opts"><button type="button" data-v="ChatGPT"><i class="dot c"></i>ChatGPT<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="Google"><i class="dot g"></i>Google<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="Copilot"><i class="dot m"></i>Copilot<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-v="Not sure yet"><i class="dot n"></i>Not sure<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button></div></form>
 <form class="talk ask" data-step="2" novalidate hidden><p class="about" id="about"></p><h2 tabindex="-1">How should we reach you?</h2><div class="how" id="how"><button type="button" data-v="tel" aria-pressed="false">Phone</button><button type="button" data-v="mail" aria-pressed="false">Email</button></div><div class="slot"><input class="say" id="tel" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="Your number" aria-label="Your phone number" hidden><input class="say" id="mail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="Your email" aria-label="Your email" hidden></div><p class="err" role="alert"></p><div class="go"><button class="btn">Next</button><button class="back" type="button">Back</button></div></form>
 <form class="talk ask" data-step="3" novalidate hidden><h2><label for="who">And your name?</label></h2><input class="say" id="who" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="send" placeholder="Name"><input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><p class="err" role="alert"></p><div class="go"><button class="btn" id="send">Submit</button><button class="back" type="button">Back</button></div></form>
 <div class="talk ask" data-step="4" hidden><h2 tabindex="-1" id="got"></h2><p id="next" style="font-size:21px;margin:24px 0 0;max-width:24em"></p></div>
 </section>
 </main>
 <footer><div class="wrap"><span>BreakerOps</span><a href="/privacy/">Privacy</a><a href="mailto:jake@breakerops.com">jake@breakerops.com</a><span>Not affiliated with Google, OpenAI or Microsoft.</span></div></footer>
-<script src="/ads/sample.js?v=5"></script>
-<script src="/ads/motion.js?v=4"></script>
-<script src="/ads/glow.js?v=1"></script>
+<script src="/ads/motion-light.js?v=1"></script>
 <script src="/ads/snap.js?v=3"></script>
 <script>
 (function(){
- var $=function(i){return document.getElementById(i);},c=CLIENTS[0],a=totals(c,'all',4,8),p=totals(c,'all',0,4);
- $('nums').innerHTML=[['Spent on ads',usd(a.spend)],['Leads, from calls and forms',a.leads],['For each lead, down from '+usd(p.cpl),usd(a.cpl)]].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join('');
+ var $=function(i){return document.getElementById(i);};
  MOTION.start();
 // Contact: one question at a time.
  var box=$('contact'),at=0,way='',picked=[],busy=false,sent='',id='';
@@ -117,7 +166,7 @@ main>section,.pale>section,.blue>section{scroll-margin-top:0}.scr{padding-top:11
  box.addEventListener('input',function(){fail('');});
  function fail(m){box.querySelector('[data-step="'+at+'"] .err').textContent=m;}
  $('opts').onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.v,i=picked.indexOf(v),none='Not sure yet';
-  if(i>-1)picked.splice(i,1);else if(v===none)picked=[none];else{picked=picked.filter(function(x){return x!==none;});picked.push(v);picked=['Google','ChatGPT','Copilot'].filter(function(x){return picked.indexOf(x)>-1;});}mark();fail('');};
+  if(i>-1)picked.splice(i,1);else if(v===none)picked=[none];else{picked=picked.filter(function(x){return x!==none;});picked.push(v);picked=['ChatGPT','Google','Copilot'].filter(function(x){return picked.indexOf(x)>-1;});}mark();fail('');};
  $('how').onclick=function(e){var b=e.target.closest('button');if(!b)return;way=b.dataset.v;
   this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
   $('tel').hidden=way!=='tel';$('mail').hidden=way!=='mail';fail('');$(way).focus({preventScroll:true});};
