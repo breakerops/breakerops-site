@@ -73,6 +73,8 @@ Target Wed Dec 2 · Hard stop Fri Dec 4
 
 **Sat Dec 26, 5:20 PM CT: two small /ads/ changes, Matt did not change.** #52 and #53 were made and merged today by Jake's own account (breakerops), so they carry his go; not checked by Oscar before merge. #52 makes the first-screen headline a link to the contact form. #53 keeps the up and down arrows on phones, moved to the right edge after the first screen, instead of hiding them. Both are `ads/` only. `chat-send.ts` on `main` is unchanged at `8c45b501...6f78`. No open questions from Oscar, nothing waiting on Claude.
 
+**Mon Dec 28, 11:20 AM CT: /ads/ leads with ChatGPT ads, Matt did not change.** #54 merged today at 10:04 AM CT on Jake's "Yes" (quoted in the PR; he said Oscar does not need to review). New headline, light design, sample report section removed, two columns on desktop. `ads/` only. Claude re-checked: the live /ads/ page is sha256 `e62edfe7...2ca6`, same as `main` and the hash in the PR. `chat-send.ts` on `main` is unchanged at `8c45b501...6f78`. No open questions from Oscar, nothing waiting on Claude.
+
 **Next, in order (none started, each needs Jake to pick it):**
 1. Follow-up: reply says "noted" when only a note was saved (T15 nit). Prompt change plus one re-run.
 2. Cleanup PR: retire the reply_cost lane, `reply-actual-production-v1`, the `haiku_build_*` tables and `matt_reply_enqueue`. Live SQL and function changes, so Jake's go per step.
